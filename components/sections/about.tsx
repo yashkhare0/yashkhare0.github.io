@@ -1,16 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { gsap } from "gsap"
+import { useEffect, useState } from "react"
 import { Cpu, Code, Users, Github, Flame, Calendar, TrendingUp } from "lucide-react"
+import Image from "next/image"
 import { useTranslation } from "@/lib/i18n"
 import { MagneticCard } from "@/components/effects/magnetic-card"
-
-interface AboutProps {
-  onNavigate: (section: string) => void
-  isActive: boolean
-  hasBeenVisited?: boolean
-}
 
 const iconMap: Record<string, React.ReactNode> = {
   brain: <Cpu size={22} />,
@@ -43,77 +37,40 @@ interface ContributionDay {
 
 interface StreakData {
   totalContributions: number
-  currentStreak: { length: number; start: string; end: string }
-  longestStreak: { length: number; start: string; end: string }
+  currentStreak: { length: number }
+  longestStreak: { length: number }
 }
 
-export function About({ onNavigate, isActive, hasBeenVisited }: AboutProps) {
+export function About() {
   const t = useTranslation()
-  const sectionRef = useRef<HTMLElement>(null)
-  const numberRef = useRef<HTMLSpanElement>(null)
-  const headingRef = useRef<HTMLDivElement>(null)
-  const textRef = useRef<HTMLDivElement>(null)
-  const cardsRef = useRef<HTMLDivElement>(null)
-  const activityRef = useRef<HTMLDivElement>(null)
-  const animatedRef = useRef(false)
 
   const [contributions, setContributions] = useState<ContributionDay[]>([])
   const [streakData, setStreakData] = useState<StreakData | null>(null)
   const [ghLoading, setGhLoading] = useState(true)
   const [ghError, setGhError] = useState(false)
 
-  // Fetch GitHub data on mount
   useEffect(() => {
-    const fetchGitHub = async () => {
+    const controller = new AbortController()
+    async function load() {
       try {
-        const [contribRes, streakRes] = await Promise.allSettled([
-          fetch("https://github-contributions-api.jogruber.de/v4/yashkhare0?y=last"),
-          fetch("https://github-readme-streak-stats.herokuapp.com/?user=yashkhare0&type=json"),
-        ])
-
-        if (contribRes.status === "fulfilled" && contribRes.value.ok) {
-          const data = await contribRes.value.json()
-          setContributions(data.contributions || [])
-        }
-
-        if (streakRes.status === "fulfilled" && streakRes.value.ok) {
-          const data = await streakRes.value.json()
-          setStreakData(data)
-        }
-
-        // If at least one succeeded, show the section
-        if (
-          (contribRes.status === "fulfilled" && contribRes.value.ok) ||
-          (streakRes.status === "fulfilled" && streakRes.value.ok)
-        ) {
-          setGhError(false)
-        } else {
-          setGhError(true)
-        }
+        const response = await fetch("/api/activity/", { signal: controller.signal })
+        if (!response.ok) throw new Error("Activity unavailable")
+        const { contributions, streak }: { contributions: ContributionDay[]; streak: StreakData | null } = await response.json()
+        setContributions(contributions)
+        setStreakData(streak)
+        setGhError(!contributions.length && !streak)
       } catch {
-        setGhError(true)
+        if (!controller.signal.aborted) setGhError(true)
       } finally {
-        setGhLoading(false)
+        if (!controller.signal.aborted) setGhLoading(false)
       }
     }
-
-    fetchGitHub()
+    void load()
+    return () => controller.abort()
   }, [])
 
-  // Get last ~26 weeks of contributions for the heatmap
-  const getHeatmapData = () => {
-    if (!contributions.length) return []
-    const WEEKS = 26
-    const totalDays = WEEKS * 7
-    const sorted = [...contributions].sort(
-      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
-    )
-    return sorted.slice(-totalDays)
-  }
-
-  // Organize into columns (weeks) of 7 rows (days)
   const getHeatmapGrid = () => {
-    const data = getHeatmapData()
+    const data = contributions
     if (!data.length) return []
 
     const weeks: ContributionDay[][] = []
@@ -143,78 +100,29 @@ export function About({ onNavigate, isActive, hasBeenVisited }: AboutProps) {
     return weeks
   }
 
-  useEffect(() => {
-    if (!isActive || (hasBeenVisited && animatedRef.current)) return
-    animatedRef.current = true
-
-    const tl = gsap.timeline({ delay: 0.15 })
-
-    // Section number — clip-path reveal from bottom
-    if (numberRef.current) {
-      tl.fromTo(
-        numberRef.current,
-        { clipPath: "inset(100% 0 0 0)" },
-        { clipPath: "inset(0% 0 0 0)", duration: 0.8, ease: "power3.out" },
-        0
-      )
-    }
-
-    // Heading — slide from left
-    if (headingRef.current) {
-      tl.fromTo(
-        headingRef.current,
-        { opacity: 0, x: -40 },
-        { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" },
-        0.1
-      )
-    }
-
-    // Text paragraphs — stagger from left with slight rotation
-    if (textRef.current) {
-      tl.fromTo(
-        textRef.current.children,
-        { opacity: 0, x: -20, rotateY: -5 },
-        { opacity: 1, x: 0, rotateY: 0, duration: 0.6, stagger: 0.12, ease: "power3.out" },
-        0.3
-      )
-    }
-
-    // Cards — scale in with elastic ease
-    if (cardsRef.current) {
-      tl.fromTo(
-        cardsRef.current.children,
-        { opacity: 0, scale: 0.85, y: 20 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "elastic.out(1, 0.6)" },
-        0.5
-      )
-    }
-
-    // Activity — fade up
-    if (activityRef.current) {
-      tl.fromTo(
-        activityRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
-        1.0
-      )
-    }
-  }, [isActive, hasBeenVisited])
-
   const heatmapWeeks = getHeatmapGrid()
-  const isDark = typeof document !== "undefined" && document.documentElement.classList.contains("dark")
-  const levelColors = isDark ? LEVEL_COLORS_DARK : LEVEL_COLORS_DARK // SSR safe, will update on client
+  const [isDark, setIsDark] = useState(true)
+
+  useEffect(() => {
+    const checkTheme = () => setIsDark(document.documentElement.classList.contains("dark"))
+    checkTheme()
+    const observer = new MutationObserver(checkTheme)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    return () => observer.disconnect()
+  }, [])
+
+  const levelColors = isDark ? LEVEL_COLORS_DARK : LEVEL_COLORS_LIGHT
 
   return (
-    <section
-      ref={sectionRef}
-      className="section-viewport"
+    <section id="about" className="section-viewport"
+      aria-label={t.about.headline}
     >
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number watermark */}
-        <span ref={numberRef} className="section-number">01</span>
+        <span aria-hidden="true" className="section-number">01</span>
 
         {/* Heading — editorial style, no gold divider */}
-        <div ref={headingRef} className="mb-14 relative opacity-0">
+        <div className="mb-14 relative">
           <h2 className="text-section-heading font-display">
             {t.about.headline}
           </h2>
@@ -224,21 +132,23 @@ export function About({ onNavigate, isActive, hasBeenVisited }: AboutProps) {
         </div>
 
         {/* Asymmetric content grid */}
-        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 mb-16">
+        <div className="grid lg:grid-cols-[1.2fr_minmax(0,1fr)] gap-12 lg:gap-20 mb-16">
           {/* Text column */}
-          <div ref={textRef}>
+          <div >
+            <div className="portrait"><Image alt={t.hero.name} src="/yash.jpg" fill sizes="(max-width: 860px) 90vw, 510px" /></div>
             {t.about.paragraphs.map((paragraph, i) => (
               <p
                 key={i}
-                className="font-body text-base leading-[1.8] mb-5 opacity-0"
+                className="font-body text-base leading-[1.8] mb-5"
                 style={{ color: "var(--text-secondary)" }}
               >
                 {paragraph}
               </p>
             ))}
 
+            <dl className="profile-stats">{t.hero.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>
             {/* Languages */}
-            <div className="mt-8 opacity-0">
+            <div className="mt-8">
               <h3 className="font-mono text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "var(--text-tertiary)" }}>
                 {t.about.languagesHeading}
               </h3>
@@ -254,11 +164,11 @@ export function About({ onNavigate, isActive, hasBeenVisited }: AboutProps) {
           </div>
 
           {/* Right column: GitHub activity + highlight cards */}
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             {/* Highlight Cards — magnetic tilt */}
-            <div ref={cardsRef} className="space-y-4 order-2 mt-8">
+            <div className="space-y-4 order-2 mt-8">
               {t.about.highlights.map((highlight, i) => (
-                <MagneticCard key={i} className="opacity-0">
+                <MagneticCard key={i}>
                   <div className="card-editorial p-6">
                     <div className="relative z-20 flex items-start gap-4">
                       <div
@@ -285,7 +195,7 @@ export function About({ onNavigate, isActive, hasBeenVisited }: AboutProps) {
             </div>
 
             {/* GitHub Activity */}
-            <div ref={activityRef} className="opacity-0 order-1">
+            <div className="order-1 min-h-[365px]">
               <h3 className="font-mono text-xs uppercase tracking-[0.15em] mb-6" style={{ color: "var(--text-tertiary)" }}>
                 {t.about.githubHeading}
               </h3>
@@ -331,7 +241,7 @@ export function About({ onNavigate, isActive, hasBeenVisited }: AboutProps) {
                 <>
                   {/* Streak Stats */}
                   {streakData && (
-                    <div className="flex flex-wrap items-center gap-6 sm:gap-10 mb-8">
+                    <div className="grid grid-cols-3 gap-3 mb-8">
                       <div>
                         <div
                           className="font-serif text-2xl sm:text-3xl mb-0.5"
@@ -439,7 +349,7 @@ export function About({ onNavigate, isActive, hasBeenVisited }: AboutProps) {
                     style={{ color: "var(--accent-gold)" }}
                   >
                     <Github size={14} />
-                    <span>@yashkhare0 on GitHub</span>
+                    <span>{t.about.viewOnGithub}</span>
                   </a>
                 </>
               )}

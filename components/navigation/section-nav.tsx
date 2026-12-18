@@ -1,88 +1,126 @@
 "use client"
 
-import { useRef, useEffect } from "react"
-import { gsap } from "gsap"
+import { useEffect, useRef, useState } from "react"
+import { LanguageSwitcher } from "@/components/ui/language-switcher"
 import { useTranslation } from "@/lib/i18n"
+import { Menu, X } from "lucide-react"
 
-interface SectionNavProps {
-  sections: string[]
-  currentSection: string
-  onNavigate: (section: string) => void
-  disabled?: boolean
-}
-
-export function SectionNav({ sections, currentSection, onNavigate, disabled }: SectionNavProps) {
-  const t = useTranslation()
-  const navRef = useRef<HTMLDivElement>(null)
-
-  const sectionLabels: Record<string, string> = {
-    hero: t.nav.home,
-    about: t.nav.about,
-    experience: t.nav.work,
-    education: t.nav.education,
-    skills: t.nav.skills,
-    projects: t.nav.projects,
-    blog: t.nav.blog,
-    testimonials: t.nav.praise,
-    contact: t.nav.contact,
+export function SectionNav() {
+  const { nav } = useTranslation()
+  const [active, setActive] = useState("hero")
+  const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+  const links = {
+    hero: nav.home,
+    about: nav.about,
+    experience: nav.work,
+    education: nav.education,
+    skills: nav.skills,
+    projects: nav.projects,
+    blog: nav.blog,
+    testimonials: nav.praise,
+    contact: nav.contact,
   }
 
   useEffect(() => {
-    if (!navRef.current) return
-
-    gsap.fromTo(
-      navRef.current,
-      { opacity: 0, x: 20 },
-      { opacity: 1, x: 0, duration: 0.6, delay: 1.5, ease: "power3.out" }
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>(".portfolio > section")
     )
-  }, [])
+    const update = () => {
+      const bottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
+      const section = sections
+        .filter(
+          (el) => el.getBoundingClientRect().top <= window.innerHeight * 0.32
+        )
+        .pop()
+      setActive(bottom ? "contact" : section?.id || "hero")
+      header.current?.classList.toggle("scrolled", window.scrollY > 24)
+    }
+    const shortcuts = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false)
+        menu.current?.focus()
+        return
+      }
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        !(event.target instanceof HTMLElement) ||
+        event.target.isContentEditable ||
+        event.target.closest("input,textarea,select,[role=dialog]")
+      )
+        return
+      const index = sections.findIndex((el) => el.id === active)
+      const next =
+        event.key === "ArrowRight"
+          ? index + 1
+          : event.key === "ArrowLeft"
+          ? index - 1
+          : /^[1-9]$/.test(event.key)
+          ? Number(event.key) - 1
+          : -1
+      if (sections[next]) {
+        event.preventDefault()
+        window.location.hash = sections[next].id
+        setOpen(false)
+      }
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    window.addEventListener("keydown", shortcuts)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+      window.removeEventListener("keydown", shortcuts)
+    }
+  }, [active, open])
 
   return (
-    <nav
-      ref={navRef}
-      className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-50 flex flex-col items-end gap-1 opacity-0"
-      aria-label="Section navigation"
+    <header
+      ref={header}
+      className={open ? "site-nav expanded" : "site-nav"}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
     >
-      {sections.map((section, i) => {
-        const isActive = currentSection === section
-        return (
-          <button
-            key={section}
-            onClick={() => onNavigate(section)}
-            disabled={disabled}
-            className="group relative flex items-center gap-3 py-1.5 px-2 cursor-pointer rounded-lg transition-all duration-300 hover:bg-[var(--bg-surface)]"
-            aria-label={`Go to ${sectionLabels[section] || section}`}
-            aria-current={isActive ? "true" : undefined}
+      <a
+        href="#hero"
+        className="monogram"
+        aria-label="Yash Khare"
+        onClick={() => setOpen(false)}
+      >
+        YK<span>.</span>
+      </a>
+      <button
+        type="button"
+        className="nav-toggle"
+        ref={menu}
+        aria-expanded={open}
+        aria-controls="sections"
+        aria-label="Menu"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <X /> : <Menu />}
+      </button>
+      <nav id="sections" aria-label={nav.explore}>
+        {Object.entries(links).map(([id, name]) => (
+          <a
+            key={id}
+            href={"#" + id}
+            aria-current={active === id ? "location" : undefined}
+            onClick={() => setOpen(false)}
           >
-            {/* Label — slides in on hover, always visible for active */}
-            <span
-              className={`font-mono text-[11px] uppercase tracking-[0.12em] transition-all duration-300 whitespace-nowrap ${
-                isActive
-                  ? "opacity-0 translate-x-2 max-w-0 lg:opacity-100 lg:translate-x-0 lg:max-w-[80px] group-hover:opacity-100 group-hover:translate-x-0 group-hover:max-w-[80px]"
-                  : "opacity-0 translate-x-2 max-w-0 group-hover:opacity-70 group-hover:translate-x-0 group-hover:max-w-[80px]"
-              }`}
-              style={{
-                color: isActive ? "var(--accent-gold)" : "var(--text-tertiary)",
-                overflow: "hidden",
-              }}
-            >
-              {sectionLabels[section] || section}
-            </span>
-
-            {/* Dot / line indicator */}
-            <div
-              className="shrink-0 rounded-full transition-all duration-400"
-              style={{
-                width: isActive ? "20px" : "6px",
-                height: "6px",
-                background: isActive ? "var(--accent-gold)" : "var(--border-default)",
-                borderRadius: isActive ? "3px" : "50%",
-                boxShadow: isActive ? "0 0 12px var(--accent-gold-glow)" : "none",
-              }}
-            />
-          </button>
-        )
-      })}
-    </nav>
+            {name}
+          </a>
+        ))}
+      </nav>
+      <LanguageSwitcher className="nav-language" section={active} />
+    </header>
   )
 }

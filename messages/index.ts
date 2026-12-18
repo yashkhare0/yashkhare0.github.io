@@ -3,6 +3,19 @@ export interface Translations {
     title: string
     description: string
   }
+  chat: {
+    title: string
+    intro: string
+    disclosure: string
+    placeholder: string
+    send: string
+    close: string
+    thinking: string
+    offline: string
+    unknown: string
+    email: string
+    prompts: string[]
+  }
   nav: {
     home: string
     about: string

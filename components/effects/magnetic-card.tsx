@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useCallback, type ReactNode } from "react"
+import { useRef, useCallback, useEffect, useState, type ReactNode } from "react"
 
 interface MagneticCardProps {
   children: ReactNode
@@ -11,9 +11,19 @@ interface MagneticCardProps {
 export function MagneticCard({ children, className = "", intensity = 8 }: MagneticCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
   const spotlightRef = useRef<HTMLDivElement>(null)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setPrefersReducedMotion(mq.matches)
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches)
+    mq.addEventListener("change", handler)
+    return () => mq.removeEventListener("change", handler)
+  }, [])
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
+      if (prefersReducedMotion) return
       const card = cardRef.current
       const spotlight = spotlightRef.current
       if (!card) return
@@ -35,10 +45,11 @@ export function MagneticCard({ children, className = "", intensity = 8 }: Magnet
         spotlight.style.background = `radial-gradient(300px circle at ${x}px ${y}px, var(--accent-gold-muted) 0%, transparent 70%)`
       }
     },
-    [intensity]
+    [intensity, prefersReducedMotion]
   )
 
   const handleMouseLeave = useCallback(() => {
+    if (prefersReducedMotion) return
     const card = cardRef.current
     const spotlight = spotlightRef.current
     if (!card) return
@@ -49,7 +60,7 @@ export function MagneticCard({ children, className = "", intensity = 8 }: Magnet
     if (spotlight) {
       spotlight.style.opacity = "0"
     }
-  }, [])
+  }, [prefersReducedMotion])
 
   return (
     <div

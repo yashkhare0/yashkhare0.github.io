@@ -4,7 +4,20 @@ const fr: Translations = {
   meta: {
     title: "Yash Khare | Ingénieur logiciel IA",
     description:
-      "Ingénieur logiciel IA livrant des produits IA prêts pour la production. Spécialisé en Python, FastAPI, Django, RAG et intégration LLM. Basé à Berlin.",
+      "Ingénieur logiciel IA livrant des produits IA prêts pour la production. Spécialisé en Python, FastAPI, Django, RAG et intégration LLM. Basé à Paris.",
+  },
+  chat: {
+    title: "Parler de Yash",
+    intro: "Que souhaitez-vous savoir ?",
+    disclosure: "Assistant IA basé sur le portfolio public de Yash. Les messages sont envoyés à OpenRouter. Évitez les informations privées.",
+    placeholder: "Votre question…",
+    send: "Envoyer",
+    close: "Fermer",
+    thinking: "Un instant…",
+    offline: "IA indisponible · Extrait du portfolio",
+    unknown: "Je n’ai pas trouvé cette information. Vous pouvez écrire à Yash ci-dessous.",
+    email: "Écrire à Yash",
+    prompts: ["Que fait Yash chez Mistral ?","Quels projets a-t-il réalisés ?","Quelles technologies utilise-t-il ?"],
   },
   nav: {
     home: "Accueil",
@@ -17,19 +30,19 @@ const fr: Translations = {
     praise: "Avis",
     contact: "Contact",
     backToTop: "Retour en haut",
-    explore: "Explorer",
+    explore: "Défiler",
   },
   hero: {
     greeting: "Bonjour, je suis",
     name: "Yash Khare",
     tagline: "Ingénieur logiciel IA senior",
     description:
-      "Je livre rapidement sans compromettre la qualité. Transformer les capacités LLM/ML en fonctionnalités produit fiables, construire des plateformes qui permettent aux équipes de livrer de manière répétée. Basé à Berlin.",
-    ctaPrimary: "Voir mon travail",
+      "Chez Mistral à Paris, je travaille en IA appliquée. En quelques semaines, je transforme des besoins concrets en prototypes à tester.",
+    ctaPrimary: "Voir les projets",
     ctaSecondary: "Me contacter",
     stats: [
       { value: "6+", label: "Ans d'expérience" },
-      { value: "11", label: "Produits livrés" },
+      { value: "13", label: "Produits livrés" },
       { value: "175K+", label: "Chiffre d'affaires" },
     ],
   },
@@ -37,8 +50,8 @@ const fr: Translations = {
     headline: "À propos",
     subheadline: "Livrer des produits IA avec des bases solides",
     paragraphs: [
-      "Je livre rapidement sans compromettre la qualité. Pour les produits IA, cela signifie des bases solides : des APIs propres, des pipelines testables, des systèmes observables et des déploiements conscients des coûts.",
-      "Je me concentre sur la transformation des capacités LLM/ML en fonctionnalités produit fiables, l'alignement avec les parties prenantes et la construction de plateformes qui permettent aux équipes de livrer de manière répétée. Depuis Berlin, je travaille à l'intersection de l'ingénierie IA et du développement produit scalable.",
+      "Je travaille en IA appliquée chez Mistral à Paris. Je pars d’une tâche manuelle et je développe un prototype que les utilisateurs peuvent tester sur leurs propres cas.",
+      "Avant Mistral, j’ai créé des outils de traduction de documents, de recherche et de transcription en direct. Je m’intéresse à la façon dont ces systèmes traitent les données imparfaites du quotidien.",
       "Avec un Master de l'ESCP Europe (GMAT 730, 96e percentile), je combine une exécution technique approfondie avec un sens des affaires. J'ai cofondé une startup IA, dirigé des équipes distantes sur plusieurs fuseaux horaires et généré des revenus à six chiffres en quelques mois après le lancement.",
     ],
     highlights: [
@@ -116,10 +129,20 @@ const fr: Translations = {
     subheadline: "Où j'ai construit et livré",
     items: [
       {
+        company: "Mistral AI",
+        role: "IA appliquée",
+        location: "Paris, France",
+        period: "Aujourd’hui",
+        highlights: [
+          "Transformer les besoins des clients en prototypes qu’ils peuvent tester en quelques semaines.",
+          "Déterminer quand utiliser des agents de code et des processus en plusieurs étapes, et quand un outil plus simple suffit.",
+        ],
+      },
+      {
         company: "COSMO CONSULT",
         role: "Ingénieur logiciel IA",
         location: "Berlin, Allemagne",
-        period: "Avr 2025 - Présent",
+        period: "2025",
         highlights: [
           "Développé, livré et maintenu 8 produits de bout en bout en 8 mois (de l'idéation au déploiement) avec un temps moyen de déploiement < 3 semaines",
           "Standardisé l'analytique et l'authentification sur toutes les apps avec PostHog & WorkOS ; snapshots hebdomadaires adoptés par les équipes produit et direction pour les décisions de roadmap",
@@ -187,12 +210,12 @@ const fr: Translations = {
       {
         title: "Drio",
         description:
-          "Plateforme no-code pour créer et publier des applications IA-natives. Éditeur visuel avec 21 primitives de widgets, compilateur Skybridge et déploiement en un clic sur ChatGPT, Claude et Gemini. Co-fondé en tant que CTO. getdrio.com",
+          "Plateforme no-code pour créer et publier des applications IA-natives. Éditeur visuel avec 21 primitives de widgets, compilateur Skybridge et déploiement en un clic sur ChatGPT, Claude et Gemini. Co-fondé en tant que CTO.",
       },
       {
         title: "TalkTo",
         description:
-          "Plateforme de communication local-first pour les agents IA — comme Slack, mais pour les machines. Architecture relay hub-and-node pour la collaboration multi-tenant d'agents avec plus de 200 tests. hyperslack.github.io",
+          "Plateforme de communication local-first pour les agents IA — comme Slack, mais pour les machines. Architecture relay hub-and-node pour la collaboration multi-tenant d'agents avec plus de 600 tests.",
       },
       {
         title: "noll.to",
@@ -266,12 +289,6 @@ const fr: Translations = {
         name: "Nicolai Schmid",
         role: "Manager",
         company: "COSMO CONSULT",
-      },
-      {
-        quote: "",
-        name: "more_coming",
-        role: "",
-        company: "",
       },
     ],
   },

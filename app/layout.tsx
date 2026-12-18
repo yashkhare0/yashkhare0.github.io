@@ -36,7 +36,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Yash Khare | AI Software Engineer",
   description:
-    "AI Software Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Berlin.",
+    "AI Software Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Applied AI at Mistral in Paris.",
   keywords: [
     "AI Software Engineer",
     "AI Engineer",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "LLM",
     "Semantic Search",
     "Prompt Engineering",
-    "Berlin",
+    "Paris",
   ],
   authors: [{ name: "Yash Khare" }],
   creator: "Yash Khare",
@@ -60,17 +60,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://yashkhare0.github.io",
+    url: "https://yashkhare.space",
     title: "Yash Khare | AI Software Engineer",
     description:
-      "AI Software Engineer shipping production-ready AI products. Based in Berlin.",
+      "AI Software Engineer shipping production-ready AI products. Applied AI at Mistral in Paris.",
     siteName: "Yash Khare",
   },
   twitter: {
     card: "summary_large_image",
     title: "Yash Khare | AI Software Engineer",
     description:
-      "AI Software Engineer shipping production-ready AI products. Based in Berlin.",
+      "AI Software Engineer shipping production-ready AI products. Applied AI at Mistral in Paris.",
   },
 }
 
