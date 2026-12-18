@@ -51,6 +51,7 @@ export function Skills() {
         <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label={t.skills.headline}>
           {t.skills.categories.map((cat) => (
             <button
+              type="button"
               key={cat.key}
               aria-pressed={activeCategory === cat.key}
               onClick={() => setActiveCategory(cat.key)}

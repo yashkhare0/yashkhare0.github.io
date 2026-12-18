@@ -78,7 +78,7 @@ export function ChatWidget({ t }: { t: Translations }) {
         signal: AbortSignal.timeout(22000),
       })
       if (!response.ok) throw new Error("Chat unavailable")
-      const { content } = await response.json()
+      const { content }: { content: unknown } = await response.json()
       if (typeof content !== "string" || !content.trim())
         throw new Error("Empty answer")
       setHistory([...next, { role: "assistant", content }])
@@ -119,7 +119,7 @@ export function ChatWidget({ t }: { t: Translations }) {
             <>
               <h3>{chat.intro}</h3>
               {chat.prompts.map((q) => (
-                <button key={q} onClick={() => send(q)}>
+                <button key={q} type="button" onClick={() => void send(q)}>
                   {q}
                   <ArrowUpRight size={16} />
                 </button>
@@ -137,7 +137,7 @@ export function ChatWidget({ t }: { t: Translations }) {
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            send(draft)
+            void send(draft)
           }}
         >
           <input

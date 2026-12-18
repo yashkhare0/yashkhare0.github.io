@@ -16,6 +16,7 @@ export function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="theme-toggle fixed top-5 sm:top-6 right-16 sm:right-20 z-50 w-9 h-9 flex items-center justify-center rounded-full border cursor-pointer transition-all duration-300 hover:scale-110"
       style={{

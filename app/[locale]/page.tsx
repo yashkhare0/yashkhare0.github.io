@@ -19,7 +19,8 @@ export default function Home() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
-    const page = main.current!
+    const page = main.current
+    if (!page) return
     const media = gsap.matchMedia()
     media.add(
       "(prefers-reduced-motion: no-preference)",
@@ -79,7 +80,7 @@ export default function Home() {
     resize.observe(page)
     const target = document.getElementById(window.location.hash.slice(1))
     if (target && page.contains(target)) {
-      document.fonts.ready.then(() => {
+      void document.fonts.ready.then(() => {
         if (page.isConnected && window.location.hash === "#" + target.id) {
           target.scrollIntoView({ behavior: "instant" })
         }

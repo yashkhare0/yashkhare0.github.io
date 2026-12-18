@@ -38,7 +38,8 @@ export function Hero() {
       </div>
       <div className="hero-social">
         {Object.entries(icons).map(([key, Icon]) => {
-          const link = socialLinks.find((item) => item.icon === key)!
+          const link = socialLinks.find((item) => item.icon === key)
+          if (!link) return null
           return (
             <a key={key} href={link.href} aria-label={link.name}>
               <Icon size={20} strokeWidth={1.6} />

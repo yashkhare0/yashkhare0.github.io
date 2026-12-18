@@ -29,6 +29,36 @@ Profile: ${JSON.stringify(profile)}`
 const requests = new Map<string, number>()
 let reset = 0
 
+type Turn = { role: "user" | "assistant"; content: string }
+
+function readTurns(body: unknown): Turn[] | null {
+  if (!body || typeof body !== "object" || !("messages" in body)) return null
+  const { messages } = body
+  if (
+    !Array.isArray(messages) ||
+    messages.length > 7 ||
+    messages.length % 2 !== 1
+  )
+    return null
+  const turns: Turn[] = []
+  for (const value of messages as unknown[]) {
+    const role = turns.length % 2 === 0 ? "user" : "assistant"
+    if (
+      !value ||
+      typeof value !== "object" ||
+      !("role" in value) ||
+      value.role !== role ||
+      !("content" in value) ||
+      typeof value.content !== "string" ||
+      !value.content.trim() ||
+      value.content.length > (role === "user" ? 500 : 1500)
+    )
+      return null
+    turns.push({ role, content: value.content.trim() })
+  }
+  return turns
+}
+
 export async function POST(request: Request) {
   const fail = (status: number) =>
     Response.json({ error: "Chat unavailable" }, { status })
@@ -37,22 +67,8 @@ export async function POST(request: Request) {
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
     return fail(415)
   if (Number(request.headers.get("content-length")) > 16000) return fail(413)
-  const data = await request.json().catch(() => null)
-  const messages = data?.messages
-  if (
-    !Array.isArray(messages) ||
-    messages.length < 1 ||
-    messages.length > 7 ||
-    messages.length % 2 !== 1 ||
-    messages.some(
-      (m, i) =>
-        m?.role !== (i % 2 ? "assistant" : "user") ||
-        typeof m.content !== "string" ||
-        !m.content.trim() ||
-        m.content.length > (i % 2 ? 1500 : 500)
-    )
-  )
-    return fail(400)
+  const messages = readTurns(await request.json().catch(() => null))
+  if (!messages) return fail(400)
 
   const key = process.env.OPENROUTER_API_KEY?.trim()
   if (!key) return fail(503)
@@ -76,10 +92,7 @@ export async function POST(request: Request) {
         },
         body: JSON.stringify({
           models: ["google/gemma-4-26b-a4b-it:free", "openrouter/free"],
-          messages: [
-            { role: "system", content: instructions },
-            ...messages.map(({ role, content }) => ({ role, content })),
-          ],
+          messages: [{ role: "system", content: instructions }, ...messages],
           max_tokens: 400,
           reasoning: { enabled: false },
         }),
@@ -87,12 +100,19 @@ export async function POST(request: Request) {
       }
     )
     if (!response.ok) return fail(response.status === 429 ? 429 : 502)
-    const result = await response.json()
-    const content = result.choices?.[0]?.message?.content?.trim()
-    if (!content || result.choices[0].finish_reason === "length")
+    const result: {
+      choices?: { finish_reason?: string; message?: { content?: unknown } }[]
+    } = await response.json()
+    const choice = result.choices?.[0]
+    const content = choice?.message?.content
+    if (
+      typeof content !== "string" ||
+      !content.trim() ||
+      choice?.finish_reason === "length"
+    )
       return fail(502)
     return Response.json({
-      content: content.replace(/\*\*/g, "").slice(0, 1500),
+      content: content.trim().replace(/\*\*/g, "").slice(0, 1500),
     })
   } catch {
     return fail(502)

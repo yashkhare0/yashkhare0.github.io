@@ -71,7 +71,8 @@ function draw(canvas: HTMLCanvasElement, light: boolean) {
 export function Sculpture() {
   const canvas = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
-    const surface = canvas.current!
+    const surface = canvas.current
+    if (!surface) return
     const paint = () =>
       draw(surface, document.documentElement.classList.contains("light"))
     const resize = new ResizeObserver(paint)

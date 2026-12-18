@@ -98,6 +98,7 @@ export function SectionNav() {
         YK<span>.</span>
       </a>
       <button
+        type="button"
         className="nav-toggle"
         ref={menu}
         aria-expanded={open}

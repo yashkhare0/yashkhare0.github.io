@@ -37,8 +37,8 @@ interface ContributionDay {
 
 interface StreakData {
   totalContributions: number
-  currentStreak: { length: number; start: string; end: string }
-  longestStreak: { length: number; start: string; end: string }
+  currentStreak: { length: number }
+  longestStreak: { length: number }
 }
 
 export function About() {
@@ -55,7 +55,7 @@ export function About() {
       try {
         const response = await fetch("/api/activity/", { signal: controller.signal })
         if (!response.ok) throw new Error("Activity unavailable")
-        const { contributions, streak } = await response.json()
+        const { contributions, streak }: { contributions: ContributionDay[]; streak: StreakData | null } = await response.json()
         setContributions(contributions)
         setStreakData(streak)
         setGhError(!contributions.length && !streak)
@@ -65,7 +65,7 @@ export function About() {
         if (!controller.signal.aborted) setGhLoading(false)
       }
     }
-    load()
+    void load()
     return () => controller.abort()
   }, [])
 
