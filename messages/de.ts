@@ -4,12 +4,25 @@ const de: Translations = {
   meta: {
     title: "Yash Khare | KI-Softwareingenieur",
     description:
-      "KI-Softwareingenieur, der produktionsreife KI-Produkte liefert. Spezialisiert auf Python, FastAPI, Django, RAG und LLM-Integration. Ansässig in Berlin.",
+      "KI-Softwareingenieur, der produktionsreife KI-Produkte liefert. Spezialisiert auf Python, FastAPI, Django, RAG und LLM-Integration. Ansässig in Paris.",
+  },
+  chat: {
+    title: "Über Yash fragen",
+    intro: "Was möchtest du wissen?",
+    disclosure: "KI-Assistent für Yashs öffentliches Portfolio. Nachrichten gehen an OpenRouter. Bitte keine privaten Daten eingeben.",
+    placeholder: "Deine Frage…",
+    send: "Senden",
+    close: "Schließen",
+    thinking: "Einen Moment…",
+    offline: "KI nicht verfügbar · Aus dem Portfolio",
+    unknown: "Dazu steht nichts im Portfolio. Schreib Yash gerne eine E-Mail.",
+    email: "Yash direkt schreiben",
+    prompts: ["Was macht Yash bei Mistral?","Welche Projekte hat er entwickelt?","Welchen Tech-Stack nutzt er?"],
   },
   nav: {
     home: "Start",
     about: "Über mich",
-    work: "Arbeit",
+    work: "Erfahrung",
     education: "Ausbildung",
     skills: "Skills",
     projects: "Projekte",
@@ -17,19 +30,19 @@ const de: Translations = {
     praise: "Referenzen",
     contact: "Kontakt",
     backToTop: "Nach oben",
-    explore: "Entdecken",
+    explore: "Weiter scrollen",
   },
   hero: {
     greeting: "Hallo, ich bin",
     name: "Yash Khare",
     tagline: "Senior KI-Softwareingenieur",
     description:
-      "Ich liefere schnell, ohne bei der Qualität Kompromisse einzugehen. LLM/ML-Fähigkeiten in zuverlässige Produktfeatures umwandeln, Plattformen bauen, die Teams wiederholbar liefern lassen. Ansässig in Berlin.",
-    ctaPrimary: "Meine Arbeit ansehen",
-    ctaSecondary: "Kontakt aufnehmen",
+      "Bei Mistral in Paris arbeite ich an angewandter KI. Aus Alltagsaufgaben entstehen in wenigen Wochen testbare Prototypen.",
+    ctaPrimary: "Projekte",
+    ctaSecondary: "Kontakt",
     stats: [
       { value: "6+", label: "Jahre Erfahrung" },
-      { value: "11", label: "Produkte geliefert" },
+      { value: "13", label: "Produkte geliefert" },
       { value: "175K+", label: "Umsatz generiert" },
     ],
   },
@@ -37,8 +50,8 @@ const de: Translations = {
     headline: "Über mich",
     subheadline: "KI-Produkte mit soliden Grundlagen liefern",
     paragraphs: [
-      "Ich liefere schnell, ohne bei der Qualität Kompromisse einzugehen. Für KI-Produkte bedeutet das: saubere APIs, testbare Pipelines, beobachtbare Systeme und kostenbewusste Deployments.",
-      "Ich konzentriere mich darauf, LLM/ML-Fähigkeiten in zuverlässige Produktfeatures umzuwandeln, mich mit Stakeholdern abzustimmen und Plattformen zu bauen, die Teams wiederholbar liefern lassen. Von Berlin aus arbeite ich an der Schnittstelle von KI-Engineering und skalierbarer Produktentwicklung.",
+      "Bei Mistral in Paris arbeite ich an angewandter KI. Ich nehme eine manuelle Aufgabe als Ausgangspunkt und entwickle einen Prototyp, den Nutzer mit ihren eigenen Daten testen können.",
+      "Vor Mistral habe ich Tools für Dokumentübersetzung, Suche und Live-Transkription entwickelt. Mich interessiert, wie gut diese Systeme mit Eingaben aus dem Alltag zurechtkommen.",
       "Mit einem Master der ESCP Europe (GMAT 730, 96. Perzentil) verbinde ich tiefgreifende technische Umsetzung mit Geschäftssinn. Ich habe ein KI-Startup mitgegründet, Remote-Teams über Zeitzonen hinweg geleitet und innerhalb weniger Monate nach dem Start sechsstellige Umsätze generiert.",
     ],
     highlights: [
@@ -116,10 +129,20 @@ const de: Translations = {
     subheadline: "Wo ich gebaut und geliefert habe",
     items: [
       {
+        company: "Mistral AI",
+        role: "Angewandte KI",
+        location: "Paris, France",
+        period: "Heute",
+        highlights: [
+          "Aus konkreten Kundenproblemen entwickle ich in wenigen Wochen testbare Prototypen.",
+          "Ich untersuche, wann Coding-Agenten und mehrstufige Abläufe helfen und wann ein einfacheres Werkzeug ausreicht.",
+        ],
+      },
+      {
         company: "COSMO CONSULT",
         role: "KI-Softwareingenieur",
         location: "Berlin, Deutschland",
-        period: "Apr 2025 - Heute",
+        period: "2025",
         highlights: [
           "8 Produkte End-to-End in 8 Monaten entwickelt, ausgeliefert und gewartet (von der Idee bis zum Deployment) mit einer durchschnittlichen Time-to-Deployment < 3 Wochen",
           "Analytics und Authentifizierung über alle Apps mit PostHog & WorkOS standardisiert; wöchentliche Executive-Snapshots von Produkt- und Führungsteams für Roadmap-Entscheidungen übernommen",
@@ -187,12 +210,12 @@ const de: Translations = {
       {
         title: "Drio",
         description:
-          "No-Code-Plattform zum Erstellen und Veröffentlichen von KI-nativen Apps. Visueller Builder mit 21 Widget-Primitiven, Skybridge-Compiler und Ein-Klick-Deployment auf ChatGPT, Claude und Gemini. Mitgegründet als CTO. getdrio.com",
+          "No-Code-Plattform zum Erstellen und Veröffentlichen von KI-nativen Apps. Visueller Builder mit 21 Widget-Primitiven, Skybridge-Compiler und Ein-Klick-Deployment auf ChatGPT, Claude und Gemini. Mitgegründet als CTO.",
       },
       {
         title: "TalkTo",
         description:
-          "Local-First-Kommunikationsplattform für KI-Agenten — wie Slack, aber für Maschinen. Hub-and-Node-Relay-Architektur für Multi-Tenant-Agenten-Zusammenarbeit mit über 200 Tests. hyperslack.github.io",
+          "Local-First-Kommunikationsplattform für KI-Agenten — wie Slack, aber für Maschinen. Hub-and-Node-Relay-Architektur für Multi-Tenant-Agenten-Zusammenarbeit mit über 600 Tests.",
       },
       {
         title: "noll.to",
@@ -266,12 +289,6 @@ const de: Translations = {
         name: "Nicolai Schmid",
         role: "Manager",
         company: "COSMO CONSULT",
-      },
-      {
-        quote: "",
-        name: "more_coming",
-        role: "",
-        company: "",
       },
     ],
   },

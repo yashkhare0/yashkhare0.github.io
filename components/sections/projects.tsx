@@ -1,26 +1,12 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { gsap } from "gsap"
 import { ArrowUpRight, Github, Star } from "lucide-react"
 import { projects } from "@/config/content"
 import { MagneticCard } from "@/components/effects/magnetic-card"
 import { useTranslation } from "@/lib/i18n"
 
-interface ProjectsProps {
-  onNavigate: (section: string) => void
-  isActive: boolean
-  hasBeenVisited?: boolean
-}
-
-export function Projects({ onNavigate, isActive, hasBeenVisited }: ProjectsProps) {
+export function Projects() {
   const t = useTranslation()
-  const sectionRef = useRef<HTMLElement>(null)
-  const numberRef = useRef<HTMLSpanElement>(null)
-  const headingRef = useRef<HTMLDivElement>(null)
-  const featuredRef = useRef<HTMLDivElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-  const animatedRef = useRef(false)
 
   const mergedProjects = projects.map((p, i) => ({
     ...p,
@@ -31,68 +17,16 @@ export function Projects({ onNavigate, isActive, hasBeenVisited }: ProjectsProps
   const featuredProject = mergedProjects.find((p) => p.featured)
   const otherProjects = mergedProjects.filter((p) => !p.featured)
 
-  useEffect(() => {
-    if (!isActive || (hasBeenVisited && animatedRef.current)) return
-    animatedRef.current = true
-
-    const tl = gsap.timeline({ delay: 0.15 })
-
-    // Number
-    if (numberRef.current) {
-      tl.fromTo(
-        numberRef.current,
-        { clipPath: "inset(100% 0 0 0)" },
-        { clipPath: "inset(0% 0 0 0)", duration: 0.8, ease: "power3.out" },
-        0
-      )
-    }
-
-    // Heading
-    if (headingRef.current) {
-      tl.fromTo(
-        headingRef.current,
-        { opacity: 0, x: -30 },
-        { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" },
-        0.1
-      )
-    }
-
-    // Featured — clip-path reveal from center
-    if (featuredRef.current) {
-      tl.fromTo(
-        featuredRef.current,
-        { opacity: 0, clipPath: "inset(10% 10% 10% 10%)" },
-        { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.out" },
-        0.25
-      )
-    }
-
-    // Grid items — flip in from different angles
-    if (gridRef.current) {
-      const items = gridRef.current.children
-      Array.from(items).forEach((item, i) => {
-        const angle = i % 2 === 0 ? -90 : 90
-        tl.fromTo(
-          item,
-          { opacity: 0, rotateY: angle, transformOrigin: i % 2 === 0 ? "left center" : "right center" },
-          { opacity: 1, rotateY: 0, duration: 0.7, ease: "power3.out" },
-          0.4 + i * 0.1
-        )
-      })
-    }
-  }, [isActive, hasBeenVisited])
-
   return (
-    <section
-      ref={sectionRef}
-      className="section-viewport"
+    <section id="projects" className="section-viewport"
+      aria-label={t.projects.headline}
     >
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number */}
-        <span ref={numberRef} className="section-number">05</span>
+        <span aria-hidden="true" className="section-number">05</span>
 
         {/* Heading with count badge */}
-        <div ref={headingRef} className="mb-12 opacity-0">
+        <div className="mb-12">
           <div className="flex items-baseline gap-4">
             <h2 className="text-section-heading font-display">
               {t.projects.headline}
@@ -111,11 +45,9 @@ export function Projects({ onNavigate, isActive, hasBeenVisited }: ProjectsProps
 
         {/* Featured project — editorial wide card */}
         {featuredProject && (
-          <div
-            ref={featuredRef}
-            className="card-editorial p-8 sm:p-10 mb-8 opacity-0"
+          <div className="card-editorial p-8 sm:p-10 mb-8"
           >
-            <div className="relative z-10 grid sm:grid-cols-[1fr_auto] gap-6">
+            <div className="relative z-10 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
               <div>
                 <div className="flex items-center gap-2.5 mb-4">
                   <Star size={14} style={{ color: "var(--accent-gold)" }} />
@@ -157,14 +89,25 @@ export function Projects({ onNavigate, isActive, hasBeenVisited }: ProjectsProps
                   )}
                 </div>
               </div>
+              <svg className="project-layers" viewBox="0 -16 360 292" aria-hidden="true">
+                {[70, 0, -70].map((offset, index) => (
+                  <g key={offset} transform={"translate(180 " + (130 + offset) + ") scale(1 .5) rotate(-45)"}>
+                    <rect x="-94" y="-94" width="188" height="188" rx="14" fill="var(--bg-elevated)" stroke="currentColor"/>
+                    {Array.from({ length: 9 }, (_, i) => (
+                      <rect key={i} x={i % 3 * 56 - 78} y={Math.floor(i / 3) * 56 - 78} width="44" height="44" rx="6"
+                        fill="currentColor" fillOpacity={i === index * 2 + 2 ? 0.9 : 0.08} stroke="currentColor" strokeOpacity=".4"/>
+                    ))}
+                  </g>
+                ))}
+              </svg>
             </div>
           </div>
         )}
 
         {/* Project grid — editorial layout */}
-        <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {otherProjects.map((project) => (
-            <MagneticCard key={project.id} intensity={6} className="opacity-0">
+            <MagneticCard key={project.id} intensity={6}>
               <div className="card-editorial p-6 h-full">
                 <div className="relative z-20">
                   <div className="flex items-center justify-between mb-3">
@@ -174,17 +117,17 @@ export function Projects({ onNavigate, isActive, hasBeenVisited }: ProjectsProps
                     <div className="flex items-center gap-2">
                       {project.githubUrl && (
                         <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
-                          className="transition-colors cursor-pointer" style={{ color: "var(--text-tertiary)" }}
-                          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-gold)")}
-                          onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-tertiary)")}>
+                          aria-label={`${project.title} — ${t.projects.source}`}
+                          className="project-icon-link transition-colors cursor-pointer"
+                          style={{ color: "var(--text-tertiary)" }}>
                           <Github size={15} />
                         </a>
                       )}
                       {project.liveUrl && (
                         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-                          className="transition-colors cursor-pointer" style={{ color: "var(--text-tertiary)" }}
-                          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-gold)")}
-                          onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-tertiary)")}>
+                          aria-label={`${project.title} — ${t.projects.live}`}
+                          className="project-icon-link transition-colors cursor-pointer"
+                          style={{ color: "var(--text-tertiary)" }}>
                           <ArrowUpRight size={15} />
                         </a>
                       )}

@@ -11,6 +11,8 @@ export function DotGrid({ className }: DotGridProps) {
   const mouseRef = useRef({ x: -1000, y: -1000 })
   const animFrameRef = useRef<number>(0)
   const dotsRef = useRef<{ x: number; y: number; baseAlpha: number }[]>([])
+  const isMouseActiveRef = useRef(false)
+  const idleDrawnRef = useRef(false)
 
   const SPACING = 32
   const DOT_RADIUS = 1.2
@@ -58,10 +60,17 @@ export function DotGrid({ className }: DotGridProps) {
         x: e.clientX - rect.left,
         y: e.clientY - rect.top,
       }
+      if (!isMouseActiveRef.current) {
+        isMouseActiveRef.current = true
+        idleDrawnRef.current = false
+        animFrameRef.current = requestAnimationFrame(draw)
+      }
     }
 
     const handleMouseLeave = () => {
       mouseRef.current = { x: -1000, y: -1000 }
+      isMouseActiveRef.current = false
+      idleDrawnRef.current = false
     }
 
     const isDark = () => document.documentElement.classList.contains("dark")
@@ -106,13 +115,21 @@ export function DotGrid({ className }: DotGridProps) {
         }
       }
 
-      animFrameRef.current = requestAnimationFrame(draw)
+      // Only keep the loop going when mouse is active or idle frame not yet drawn
+      if (isMouseActiveRef.current) {
+        animFrameRef.current = requestAnimationFrame(draw)
+      } else if (!idleDrawnRef.current) {
+        idleDrawnRef.current = true
+        // Draw one more frame to clear glow, then stop
+        animFrameRef.current = requestAnimationFrame(draw)
+      }
     }
 
     resize()
     window.addEventListener("resize", resize)
     window.addEventListener("mousemove", handleMouseMove)
     canvas.addEventListener("mouseleave", handleMouseLeave)
+    // Draw initial idle frame
     animFrameRef.current = requestAnimationFrame(draw)
 
     return () => {

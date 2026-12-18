@@ -1,89 +1,22 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { gsap } from "gsap"
 import { MapPin, Calendar, ChevronRight } from "lucide-react"
 import { experiences } from "@/config/content"
 import { useTranslation } from "@/lib/i18n"
 
-interface ExperienceProps {
-  onNavigate: (section: string) => void
-  isActive: boolean
-  hasBeenVisited?: boolean
-}
-
-export function Experience({ onNavigate, isActive, hasBeenVisited }: ExperienceProps) {
+export function Experience() {
   const t = useTranslation()
-  const sectionRef = useRef<HTMLElement>(null)
-  const numberRef = useRef<HTMLSpanElement>(null)
-  const headingRef = useRef<HTMLDivElement>(null)
-  const timelineRef = useRef<HTMLDivElement>(null)
-  const lineRef = useRef<SVGLineElement>(null)
-  const animatedRef = useRef(false)
-
-  useEffect(() => {
-    if (!isActive || (hasBeenVisited && animatedRef.current)) return
-    animatedRef.current = true
-
-    const tl = gsap.timeline({ delay: 0.15 })
-
-    // Section number watermark
-    if (numberRef.current) {
-      tl.fromTo(
-        numberRef.current,
-        { clipPath: "inset(100% 0 0 0)" },
-        { clipPath: "inset(0% 0 0 0)", duration: 0.8, ease: "power3.out" },
-        0
-      )
-    }
-
-    // Heading
-    if (headingRef.current) {
-      tl.fromTo(
-        headingRef.current,
-        { opacity: 0, x: -30 },
-        { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" },
-        0.1
-      )
-    }
-
-    // Self-drawing timeline line (SVG)
-    if (lineRef.current) {
-      const length = lineRef.current.getTotalLength()
-      gsap.set(lineRef.current, { strokeDasharray: length, strokeDashoffset: length })
-      tl.to(lineRef.current, {
-        strokeDashoffset: 0,
-        duration: 1.5,
-        ease: "power2.inOut",
-      }, 0.2)
-    }
-
-    // Timeline cards — slide in from alternating sides
-    if (timelineRef.current) {
-      const items = timelineRef.current.querySelectorAll(".timeline-item")
-      items.forEach((item, i) => {
-        const fromRight = i % 2 === 1
-        tl.fromTo(
-          item,
-          { opacity: 0, x: fromRight ? 40 : -40, rotateY: fromRight ? 5 : -5 },
-          { opacity: 1, x: 0, rotateY: 0, duration: 0.7, ease: "power3.out" },
-          0.3 + i * 0.15
-        )
-      })
-    }
-  }, [isActive, hasBeenVisited])
 
   return (
-    <section
-      ref={sectionRef}
-      className="section-viewport"
+    <section id="experience" className="section-viewport"
+      aria-label={t.experience.headline}
     >
       <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number */}
-        <span ref={numberRef} className="section-number">02</span>
+        <span aria-hidden="true" className="section-number">02</span>
 
         {/* Heading */}
-        <div ref={headingRef} className="mb-14 opacity-0">
+        <div className="mb-14">
           <h2 className="text-section-heading font-display">
             {t.experience.headline}
           </h2>
@@ -93,7 +26,7 @@ export function Experience({ onNavigate, isActive, hasBeenVisited }: ExperienceP
         </div>
 
         {/* Timeline */}
-        <div ref={timelineRef} className="relative">
+        <div className="relative">
           {/* Self-drawing SVG line */}
           <svg
             className="absolute left-0 sm:left-8 top-0 bottom-0 w-px overflow-visible"
@@ -101,7 +34,6 @@ export function Experience({ onNavigate, isActive, hasBeenVisited }: ExperienceP
             aria-hidden="true"
           >
             <line
-              ref={lineRef}
               x1="0" y1="0" x2="0" y2="100%"
               stroke="var(--accent-gold)"
               strokeWidth="1"
@@ -115,7 +47,7 @@ export function Experience({ onNavigate, isActive, hasBeenVisited }: ExperienceP
               return (
                 <div
                   key={exp.id}
-                  className="timeline-item relative pl-8 sm:pl-20 opacity-0"
+                  className="timeline-item relative pl-8 sm:pl-20"
                 >
                   {/* Timeline dot */}
                   <div className="absolute left-0 sm:left-8 top-2 -translate-x-1/2">

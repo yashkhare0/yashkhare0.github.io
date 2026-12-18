@@ -7,9 +7,8 @@ export const siteConfig = {
   name: "Yash Khare",
   title: "AI Software Engineer",
   email: "yash.khare.work@gmail.com",
-  phone: "+33 769054521",
-  location: "Berlin, Germany",
-  website: "https://yashkhare0.github.io",
+  location: "Paris, France",
+  website: "https://yashkhare.space",
 }
 
 // =============================================================================
@@ -21,7 +20,7 @@ export const heroContent = {
   name: "Yash Khare",
   tagline: "Senior AI Software Engineer",
   description:
-    "I ship fast without gambling with quality. Turning LLM/ML capabilities into reliable product features, building platforms that let teams ship repeatedly. Based in Berlin.",
+    "I build AI products at Mistral in Paris.",
   cta: {
     primary: { label: "View My Work", section: "projects" },
     secondary: { label: "Get in Touch", section: "contact" },
@@ -41,8 +40,8 @@ export const aboutContent = {
   headline: "About Me",
   subheadline: "Shipping AI products with solid foundations",
   paragraphs: [
-    "I ship fast without gambling with quality. For AI products, that means solid foundations: clean APIs, testable pipelines, observable systems, and cost-aware deployments.",
-    "I focus on turning LLM/ML capabilities into reliable product features, aligning with stakeholders, and building platforms that let teams ship repeatedly. Based in Berlin, I work at the intersection of AI engineering and scalable product development.",
+    "I work in applied AI at Mistral in Paris. I start with a task someone does by hand and build a prototype they can try on their own work.",
+    "Before Mistral, I built tools for document translation, search and live transcription. I care about how well a system handles the messy inputs people actually give it.",
     "With a Master's from ESCP Europe (GMAT 730, 96th percentile), I combine deep technical execution with business acumen. I've co-founded an AI startup, led remote teams across time zones, and generated six-figure revenues within months of launch.",
   ],
   highlights: [
@@ -69,18 +68,30 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: "mistral",
+    current: true,
+    technologies: ["LLMs", "AI Agents"],
+    company: "Mistral AI",
+    role: "Applied AI",
+    location: "Paris, France",
+    period: "Present",
+    highlights: [
+      "Turn customer problems into working prototypes that teams can test in a few weeks.",
+      "Explore where coding agents and multi-step workflows help, and where a simpler tool works better.",
+    ],
+  },
+  {
     id: "cosmo",
     company: "COSMO CONSULT",
     role: "AI Software Engineer",
     location: "Berlin, Germany",
-    period: "Apr 2025 - Present",
-    current: true,
+    period: "2025",
     technologies: [
       "Next.js", "Vercel", "FastAPI", "PostgreSQL", "PGVector",
       "Django", "Neo4j", "Azure", "RabbitMQ", "Pulumi", "PostHog", "WorkOS",
     ],
     highlights: [
-      "Developed, shipped and currently maintain 8 products end-to-end in 8 months (ideation to deployment) with avg time-to-deployment < 3 weeks",
+      "Developed, shipped and maintained 8 products end-to-end in 8 months (ideation to deployment) with avg time-to-deployment < 3 weeks",
       "Standardized analytics and authentication across all apps with PostHog & WorkOS; weekly exec snapshots adopted by product and leadership for roadmap decisions",
       "Architected and took full ownership of Sonar (company's most important internal AI platform): end-to-end workflow for live transcript ingestion and custom analysis",
       "Built Translate (COSMO highest adopted internal platform of 2025) reaching 25% usage without any communications",
@@ -446,10 +457,10 @@ export const spokenLanguages = [
 export const metaContent = {
   title: "Yash Khare | AI Software Engineer",
   description:
-    "AI Software Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Berlin.",
+    "AI Software Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Paris.",
   keywords: [
     "AI Software Engineer", "AI Engineer", "Python", "Django", "FastAPI",
-    "React", "Next.js", "RAG", "LLM", "Machine Learning", "Berlin",
+    "React", "Next.js", "RAG", "LLM", "Machine Learning", "Paris", "Mistral AI",
     "Semantic Search", "Prompt Engineering",
   ],
   ogImage: "/og-image.png",
