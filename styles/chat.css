@@ -103,7 +103,7 @@
 body:not(:has(.site-nav:not(.scrolled))) .chat-launch { padding: 0; width: 48px; height: 48px; right: 18px; bottom: 20px; }
 body:not(:has(.site-nav:not(.scrolled))) .chat-launch span { display: none; }
 
-@media (max-width: 370px), (max-height: 700px) {
+@media (max-width: 390px), (max-height: 700px) {
   .chat-launch { padding: 0; width: 48px; height: 48px; }
   .chat-launch span { display: none; }
 }

@@ -168,8 +168,8 @@ body:has(.site-nav) .theme-toggle {
   text-wrap: pretty;
   color: var(--text-secondary);
 }
-.hero-actions { display: flex; align-items: center; gap: 34px; margin-top: 40px; }
-.hero-actions a { gap: 13px; font-size: 15px; font-weight: 500; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 34px; margin-top: 40px; max-width: 41vw; }
+.hero-actions a { gap: 13px; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .hero-actions .btn-gold {
   border-radius: 999px;
   min-height: 54px;
@@ -226,17 +226,17 @@ body:has(.site-nav) .theme-toggle {
     overflow: auto;
   }
   .site-nav.expanded nav a { display: flex; justify-content: start; font-size: 16px; }
-  .hero-actions { gap: 18px; }
+  .hero-actions { column-gap: 18px; }
 }
 @media (max-width: 760px) {
   #hero { flex-direction: column; justify-content: center; align-items: start; padding: 80px var(--gutter) 88px; }
-  .hero-art { position: relative; top: auto; left: auto; translate: none; margin: -2vh auto 0; width: min(86vw, 42svh); }
+  .hero-art { position: relative; top: auto; left: auto; translate: none; margin: -2vh auto 0; width: min(86vw, clamp(30svh, 100svh - 500px, 42svh)); }
   .hero-copy { margin-left: 0; }
   .hero-copy h1 { font-size: clamp(62px, 19.5vw, 106px); margin: 15px 0; }
   .hero-intro { max-width: 460px; font-size: 16px; }
   .hero-role { font-size: 10px; gap: 9px; letter-spacing: .1em; }
   .hero-role::before { width: 24px; }
-  .hero-actions { margin-top: 22px; gap: 22px; }
+  .hero-actions { max-width: none; margin-top: 22px; column-gap: 22px; }
   .hero-actions a { font-size: 14px; gap: 6px; }
   .hero-actions .btn-gold { padding: 10px 18px; min-height: 48px; }
   .hero-social { bottom: 18px; }
@@ -245,11 +245,18 @@ body:has(.site-nav) .theme-toggle {
   .profile-stats dt { font-size: 9px; letter-spacing: 0; }
   .portfolio .text-section-heading { font-size: clamp(26px, 7.3vw, 40px); }
 }
-@media (max-width: 370px) {
-  .hero-art { width: min(75vw, 35svh); }
-  .hero-actions { gap: 12px; }
+@media (max-width: 420px) {
+  .hero-actions { column-gap: 12px; }
   .hero-actions a { font-size: 13px; }
   .hero-actions .btn-gold { padding-inline: 12px; }
+}
+@media (max-width: 760px) and (max-height: 780px) {
+  .hero-copy h1 { margin: 10px 0; }
+  .hero-intro { font-size: 15px; line-height: 1.5; }
+  .hero-actions { margin-top: 16px; }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .hero-actions { padding-right: 60px; }
 }
 
 .blog-page nav { padding-right: 80px; }
