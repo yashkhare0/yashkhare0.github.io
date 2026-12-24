@@ -13,6 +13,8 @@ import { Skills } from "@/components/sections/skills"
 import { Testimonials } from "@/components/sections/testimonials"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { animatePortfolio } from "@/components/effects/portfolio-motion"
+import "@/styles/nightfall.css"
 
 export default function Home() {
   const main = useRef<HTMLElement>(null)
@@ -21,60 +23,7 @@ export default function Home() {
     gsap.registerPlugin(ScrollTrigger)
     const page = main.current
     if (!page) return
-    const media = gsap.matchMedia()
-    media.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        const hero = page.querySelector("#hero")
-        gsap.from(".hero-copy > *", {
-          y: 28,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.09,
-          ease: "power3.out",
-          clearProps: "all",
-        })
-        const depth = gsap.timeline({
-          scrollTrigger: {
-            trigger: hero,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-          defaults: { ease: "none", duration: 1 },
-        })
-        depth
-          .to(".hero-art", { yPercent: 34, rotation: 42, scale: 1.22 }, 0)
-          .to(".hero-copy", { yPercent: 24, opacity: 0 }, 0)
-          .to(".hero-sky", { yPercent: 68 }, 0)
-
-        for (const element of page.querySelectorAll(
-          ".section-number, .portrait img, .text-section-heading, .project-layers"
-        )) {
-          const portrait = element.matches("img")
-          const travel = portrait
-            ? 9
-            : element.matches(".section-number")
-            ? 38
-            : 14
-          gsap.fromTo(
-            element,
-            { yPercent: portrait ? -travel : travel },
-            {
-              yPercent: portrait ? travel : -travel,
-              ease: "none",
-              scrollTrigger: {
-                trigger: element.parentElement,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          )
-        }
-      },
-      page
-    )
+    const media = animatePortfolio(page)
     // Keep trigger positions accurate after fonts, activity and skill filters settle.
     const resize = new ResizeObserver(() => ScrollTrigger.refresh())
     resize.observe(page)

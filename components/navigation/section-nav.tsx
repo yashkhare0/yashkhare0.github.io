@@ -37,6 +37,13 @@ export function SectionNav() {
         )
         .pop()
       setActive(bottom ? "contact" : section?.id || "hero")
+      const travel = document.documentElement.scrollHeight - window.innerHeight
+      header.current?.style.setProperty(
+        "--read",
+        String(
+          travel > 0 ? Math.min(1, Math.max(0, window.scrollY / travel)) : 0
+        )
+      )
       header.current?.classList.toggle("scrolled", window.scrollY > 24)
     }
     const shortcuts = (event: KeyboardEvent) => {
@@ -97,6 +104,9 @@ export function SectionNav() {
       >
         YK<span>.</span>
       </a>
+      <span aria-hidden="true" className="chapter-count">
+        0{Object.keys(links).indexOf(active) + 1} <span>/ 09</span>
+      </span>
       <button
         type="button"
         className="nav-toggle"
