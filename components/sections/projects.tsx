@@ -108,7 +108,7 @@ export function Projects() {
                 {[70, 0, -70].map((offset, index) => (
                   <g
                     key={offset}
-                    transform={"translate(180 " + (130 + offset) + ") scale(1 .5) rotate(-45)"}
+                    transform={"translate(180 " + String(130 + offset) + ") scale(1 .5) rotate(-45)"}
                   >
                     <rect
                       x="-94"
@@ -154,7 +154,7 @@ function ProjectIndex({ otherProjects }: { otherProjects: typeof projects }) {
         <svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor">
           <g className="dial-rings">
             {Array.from({ length: 18 }, (_, i) => (
-              <ellipse key={i} rx="174" ry="101" transform={`rotate(${i * 10})`} strokeOpacity=".35" />
+              <ellipse key={i} rx="174" ry="101" transform={`rotate(${String(i * 10)})`} strokeOpacity=".35" />
             ))}
           </g>
           <circle r="189" strokeDasharray="1 5" />

@@ -53,20 +53,22 @@ function Rooftops() {
               fill="#090e18"
               stroke="#e5b683"
               strokeOpacity=".3"
-              d={`M${x} 30v-9l5-4 5 4v9z`}
+              d={`M${String(x)} 30v-9l5-4 5 4v9z`}
             />
           ))}
         </g>
         <g id="block">
           {houses.map(([x, y], i) => (
-            <g key={x} transform={`translate(${x} ${y})`}>
+            <g key={x} transform={`translate(${String(x)} ${String(y)})`}>
               <use href="#house" />
               <path
                 fill="#ffca81"
                 opacity={i % 3 ? 0.75 : 0.38}
-                d={`M${i % 2 ? 19 : 69} 22h7v7h-7zM${
+                d={`M${String(i % 2 ? 19 : 69)} 22h7v7h-7zM${String(
                   6 + (i % 4) * 21
-                } 67h8v15h-8zM${6 + ((i * 3 + 1) % 4) * 21} 98h8v15h-8z`}
+                )} 67h8v15h-8zM${String(
+                  6 + ((i * 3 + 1) % 4) * 21
+                )} 98h8v15h-8z`}
               />
             </g>
           ))}
@@ -152,8 +154,8 @@ export function Paris() {
           <path
             className="glint"
             key={x}
-            style={{ animationDelay: -i * 0.7 + "s" }}
-            transform={`translate(${x} ${y})`}
+            style={{ animationDelay: String(-i * 0.7) + "s" }}
+            transform={`translate(${String(x)} ${String(y)})`}
             d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12"
           />
         ))}
