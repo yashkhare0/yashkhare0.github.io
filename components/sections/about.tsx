@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { Cpu, Code, Users, Github, Flame, Calendar, TrendingUp } from "lucide-react"
-import Image from "next/image"
 import { useTranslation } from "@/lib/i18n"
 import { MagneticCard } from "@/components/effects/magnetic-card"
 
@@ -135,7 +134,6 @@ export function About() {
         <div className="grid lg:grid-cols-[1.2fr_minmax(0,1fr)] gap-12 lg:gap-20 mb-16">
           {/* Text column */}
           <div >
-            <div className="portrait"><Image alt={t.hero.name} src="/yash.jpg" fill sizes="(max-width: 860px) 90vw, 510px" /></div>
             {t.about.paragraphs.map((paragraph, i) => (
               <p
                 key={i}

@@ -85,89 +85,6 @@ body:has(.site-nav) .theme-toggle {
 .nav-toggle,
 .site-nav nav :is([href="#skills"],[href="#education"],[href="#testimonials"]) { display: none; }
 
-#hero {
-  isolation: isolate;
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: max(660px, 100svh);
-  overflow: clip;
-  padding: 120px 0;
-  background: #090a0d;
-  color: var(--hero-ink);
-}
-.light #hero { background: #faf8f3; }
-.hero-sky {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(ellipse 42% 65% at 75% 49%, #c0863417, transparent),
-    radial-gradient(ellipse 50% 70% at 10% 110%, #8976520e, transparent);
-}
-.hero-art {
-  position: absolute;
-  z-index: -1;
-  width: min(54vw, 96svh);
-  aspect-ratio: 1;
-  left: calc(71% - min(27vw, 48svh));
-  top: calc(50% - min(27vw, 48svh));
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.hero-art canvas { width: 100%; aspect-ratio: 1; animation: breathe 24s ease-in-out infinite alternate; }
-@keyframes breathe { from { rotate: -6deg; } to { rotate: 13deg; } }
-.orbit {
-  position: absolute;
-  width: 83%;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--accent-gold) 19%, transparent);
-  border-radius: 50%;
-  rotate: -25deg;
-}
-.orbit.tilted { width: 99%; aspect-ratio: 1.65; rotate: -42deg; }
-.orbit::before, .orbit::after {
-  content: "";
-  position: absolute;
-  width: 5px; height: 5px;
-  left: 50%; top: 0;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--gold-ink);
-  box-shadow: 0 0 12px var(--accent-gold);
-}
-.orbit::after { top: 100%; }
-.hero-copy { margin-left: max(8vw, (100vw - 1580px) / 2); }
-.hero-role, .hero-scroll, .profile-stats dt {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: var(--gold-ink);
-  font: 500 clamp(11px, .92vw, 15px)/1.5 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: .15em;
-}
-.hero-role::before {
-  content: "";
-  width: 36px;
-  height: 1px;
-  background: currentColor;
-}
-.hero-copy h1 {
-  margin: 24px 0;
-  font: 400 clamp(88px, 10.1vw, 188px)/.99 var(--font-serif);
-  letter-spacing: -.035em;
-  word-spacing: .05em;
-  white-space: nowrap;
-}
-.hero-copy em { color: var(--gold-ink); }
-.hero-intro {
-  max-width: min(37vw, 490px);
-  font-size: clamp(17px, 1.34vw, 22px);
-  line-height: 1.65;
-  text-wrap: pretty;
-  color: var(--text-secondary);
-}
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 34px; margin-top: 40px; max-width: 41vw; }
 .hero-actions a { gap: 13px; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .hero-actions .btn-gold {
@@ -189,7 +106,7 @@ body:has(.site-nav) .theme-toggle {
 }
 .hero-social { left: calc(var(--gutter) - 12px); gap: 6px; }
 .hero-social::after { content: ""; width: 56px; height: 1px; margin-left: 12px; background: var(--border-strong); }
-.hero-scroll { left: 50%; translate: -50%; font-size: 10px; gap: 10px; }
+.hero-scroll { left: 50%; translate: -50%; font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .15em; gap: 10px; }
 .hero-scroll svg { color: var(--gold-ink); }
 .hero-scroll:hover { transform: translateY(4px); }
 .portfolio .section-viewport > div:first-of-type { width: 100%; }
@@ -200,8 +117,6 @@ body:has(.site-nav) .theme-toggle {
 .portfolio #testimonials { padding-block: 100px; }
 .portfolio #contact { display: flex; min-height: 92svh; padding-block: 130px 184px; }
 .portfolio #contact h2 { font-weight: 400; font-size: clamp(56px, 7vw, 116px); }
-.portrait { position: relative; aspect-ratio: 1.58; overflow: hidden; border-radius: var(--radius); margin-bottom: 32px; }
-.portrait img { object-fit: cover; object-position: center 35%; scale: 1.22; }
 .profile-stats { display: flex; gap: 24px; margin-top: 36px; }
 .profile-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; flex: 1; }
 .profile-stats dt { font-size: 10px; color: var(--text-secondary); letter-spacing: .06em; }
@@ -229,13 +144,6 @@ body:has(.site-nav) .theme-toggle {
   .hero-actions { column-gap: 18px; }
 }
 @media (max-width: 760px) {
-  #hero { flex-direction: column; justify-content: center; align-items: start; padding: 80px var(--gutter) 88px; }
-  .hero-art { position: relative; top: auto; left: auto; translate: none; margin: -2vh auto 0; width: min(86vw, clamp(30svh, 100svh - 500px, 42svh)); }
-  .hero-copy { margin-left: 0; }
-  .hero-copy h1 { font-size: clamp(62px, 19.5vw, 106px); margin: 15px 0; }
-  .hero-intro { max-width: 460px; font-size: 16px; }
-  .hero-role { font-size: 10px; gap: 9px; letter-spacing: .1em; }
-  .hero-role::before { width: 24px; }
   .hero-actions { max-width: none; margin-top: 22px; column-gap: 22px; }
   .hero-actions a { font-size: 14px; gap: 6px; }
   .hero-actions .btn-gold { padding: 10px 18px; min-height: 48px; }
@@ -251,8 +159,6 @@ body:has(.site-nav) .theme-toggle {
   .hero-actions .btn-gold { padding-inline: 12px; }
 }
 @media (max-width: 760px) and (max-height: 780px) {
-  .hero-copy h1 { margin: 10px 0; }
-  .hero-intro { font-size: 15px; line-height: 1.5; }
   .hero-actions { margin-top: 16px; }
 }
 @media (max-width: 760px) and (max-height: 640px) {

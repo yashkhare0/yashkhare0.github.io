@@ -17,6 +17,11 @@ export function Contact() {
     <section id="contact" className="section-viewport items-center justify-center relative"
       aria-label={t.contact.headline}
     >
+      <svg aria-hidden="true" className="closing-roofs" viewBox="0 0 1600 230" preserveAspectRatio="xMidYMax slice">
+        <use href="#block" color="#473743" transform="translate(0 10) scale(.5 .76)" />
+        <use href="#block" color="#473743" transform="translate(1600 10) scale(-.5 .76)" />
+        <use href="#block" color="#222333" transform="translate(0 24)" />
+      </svg>
       <span aria-hidden="true" className="section-number" style={{ right: "auto", left: 0 }}>08</span>
 
       <div className="relative z-10 max-w-2xl mx-auto px-6 sm:px-8 text-center">

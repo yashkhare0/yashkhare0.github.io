@@ -11,12 +11,12 @@ export function Experience() {
     <section id="experience" className="section-viewport"
       aria-label={t.experience.headline}
     >
-      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
+      <div className="career relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number */}
         <span aria-hidden="true" className="section-number">02</span>
 
         {/* Heading */}
-        <div className="mb-14">
+        <div className="career-heading mb-14">
           <h2 className="text-section-heading font-display">
             {t.experience.headline}
           </h2>
@@ -26,7 +26,7 @@ export function Experience() {
         </div>
 
         {/* Timeline */}
-        <div className="relative">
+        <div className="career-track relative">
           {/* Self-drawing SVG line */}
           <svg
             className="absolute left-0 sm:left-8 top-0 bottom-0 w-px overflow-visible"
@@ -37,7 +37,7 @@ export function Experience() {
               x1="0" y1="0" x2="0" y2="100%"
               stroke="var(--accent-gold)"
               strokeWidth="1"
-              strokeOpacity="0.4"
+              strokeOpacity="0.9"
             />
           </svg>
 
@@ -63,7 +63,7 @@ export function Experience() {
 
                   {/* Content card */}
                   <div
-                    className="card-editorial p-6"
+                    className="career-entry"
                   >
                     <div className="relative z-10">
                       {/* Header */}
