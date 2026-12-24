@@ -17,11 +17,7 @@ export function Projects() {
   const otherProjects = mergedProjects.filter((p) => !p.featured)
 
   return (
-    <section
-      id="projects"
-      className="section-viewport"
-      aria-label={t.projects.headline}
-    >
+    <section id="projects" className="section-viewport" aria-label={t.projects.headline}>
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number */}
         <span aria-hidden="true" className="section-number">
@@ -31,9 +27,7 @@ export function Projects() {
         {/* Heading with count badge */}
         <div className="mb-12">
           <div className="flex items-baseline gap-4">
-            <h2 className="text-section-heading font-display">
-              {t.projects.headline}
-            </h2>
+            <h2 className="text-section-heading font-display">{t.projects.headline}</h2>
             <span
               className="font-mono text-sm px-3 py-1 rounded-full"
               style={{
@@ -44,10 +38,7 @@ export function Projects() {
               {mergedProjects.length}
             </span>
           </div>
-          <p
-            className="font-body text-lg mt-2"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="font-body text-lg mt-2" style={{ color: "var(--text-secondary)" }}>
             {t.projects.subheadline}
           </p>
         </div>
@@ -86,10 +77,7 @@ export function Projects() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <span
-                    className="font-mono text-sm"
-                    style={{ color: "var(--text-tertiary)" }}
-                  >
+                  <span className="font-mono text-sm" style={{ color: "var(--text-tertiary)" }}>
                     {featuredProject.year}
                   </span>
                   {featuredProject.githubUrl && (
@@ -116,19 +104,11 @@ export function Projects() {
                   )}
                 </div>
               </div>
-              <svg
-                className="project-layers"
-                viewBox="0 -16 360 292"
-                aria-hidden="true"
-              >
+              <svg className="project-layers" viewBox="0 -16 360 292" aria-hidden="true">
                 {[70, 0, -70].map((offset, index) => (
                   <g
                     key={offset}
-                    transform={
-                      "translate(180 " +
-                      (130 + offset) +
-                      ") scale(1 .5) rotate(-45)"
-                    }
+                    transform={"translate(180 " + (130 + offset) + ") scale(1 .5) rotate(-45)"}
                   >
                     <rect
                       x="-94"
@@ -160,100 +140,95 @@ export function Projects() {
           </div>
         )}
 
-        <div className="project-index">
-          <div className="project-dial" aria-hidden="true">
-            <svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor">
-              <g className="dial-rings">
-                {Array.from({ length: 18 }, (_, i) => (
-                  <ellipse
-                    key={i}
-                    rx="174"
-                    ry="101"
-                    transform={`rotate(${i * 10})`}
-                    strokeOpacity=".35"
-                  />
-                ))}
-              </g>
-              <circle r="189" strokeDasharray="1 5" />
-              <g className="dial-hand">
-                <path
-                  d="M0 -167Q2 -184 14 -185Q2 -186 0 -200Q-2 -186 -14 -185Q-2 -184 0 -167"
-                  fill="currentColor"
-                />
-              </g>
-            </svg>
-            <span className="dial-count">01</span>
-          </div>
-          <div className="index-list">
-            {otherProjects.map((project, index) => (
-              <article className="project-row" key={project.id}>
-                <div className="relative z-20">
-                  <div className="flex items-center justify-between mb-3">
-                    <span
-                      className="font-mono text-xs"
-                      style={{ color: "var(--text-tertiary)" }}
-                    >
-                      {String(index + 1).padStart(2, "0")} &nbsp; / &nbsp;{" "}
-                      {project.year}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} — ${t.projects.source}`}
-                          className="project-icon-link transition-colors cursor-pointer"
-                          style={{ color: "var(--text-tertiary)" }}
-                        >
-                          <Github size={15} />
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} — ${t.projects.live}`}
-                          className="project-icon-link transition-colors cursor-pointer"
-                          style={{ color: "var(--text-tertiary)" }}
-                        >
-                          <ArrowUpRight size={15} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  <h3 className="font-display text-lg font-bold mb-2">
-                    {project.title}
-                  </h3>
-                  <p
-                    className="font-body text-sm leading-relaxed mb-4"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[10px] px-2 py-0.5 rounded"
-                        style={{
-                          background: "var(--bg-surface)",
-                          color: "var(--text-tertiary)",
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+        <ProjectIndex otherProjects={otherProjects} />
       </div>
     </section>
+  )
+}
+
+function ProjectIndex({ otherProjects }: { otherProjects: typeof projects }) {
+  const t = useTranslation()
+  return (
+    <div className="project-index">
+      <div className="project-dial" aria-hidden="true">
+        <svg viewBox="-200 -200 400 400" fill="none" stroke="currentColor">
+          <g className="dial-rings">
+            {Array.from({ length: 18 }, (_, i) => (
+              <ellipse key={i} rx="174" ry="101" transform={`rotate(${i * 10})`} strokeOpacity=".35" />
+            ))}
+          </g>
+          <circle r="189" strokeDasharray="1 5" />
+          <g className="dial-hand">
+            <path
+              d="M0 -167Q2 -184 14 -185Q2 -186 0 -200Q-2 -186 -14 -185Q-2 -184 0 -167"
+              fill="currentColor"
+            />
+          </g>
+        </svg>
+        <span className="dial-count">01</span>
+      </div>
+      <div className="index-list">
+        {otherProjects.map((project, index) => (
+          <article className="project-row" key={project.id}>
+            <div className="relative z-20">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-mono text-xs" style={{ color: "var(--text-tertiary)" }}>
+                  {String(index + 1).padStart(2, "0")} &nbsp; / &nbsp; {project.year}
+                </span>
+                <div className="flex items-center gap-2">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} — ${t.projects.source}`}
+                      className="project-icon-link transition-colors cursor-pointer"
+                      style={{ color: "var(--text-tertiary)" }}
+                    >
+                      <Github size={15} />
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} — ${t.projects.live}`}
+                      className="project-icon-link transition-colors cursor-pointer"
+                      style={{ color: "var(--text-tertiary)" }}
+                    >
+                      <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <h3 className="font-display text-lg font-bold mb-2">{project.title}</h3>
+              <p
+                className="font-body text-sm leading-relaxed mb-4"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {project.description}
+              </p>
+
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 4).map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono text-[10px] px-2 py-0.5 rounded"
+                    style={{
+                      background: "var(--bg-surface)",
+                      color: "var(--text-tertiary)",
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   )
 }
