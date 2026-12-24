@@ -30,15 +30,15 @@ const fr: Translations = {
     praise: "Avis",
     contact: "Contact",
     backToTop: "Retour en haut",
-    explore: "Défiler",
+    explore: "Explorer",
   },
   hero: {
     greeting: "Bonjour, je suis",
     name: "Yash Khare",
     tagline: "Ingénieur logiciel IA senior",
     description:
-      "Chez Mistral à Paris, je travaille en IA appliquée. En quelques semaines, je transforme des besoins concrets en prototypes à tester.",
-    ctaPrimary: "Voir les projets",
+      "Je livre rapidement sans compromettre la qualité. Transformer les capacités LLM/ML en fonctionnalités produit fiables, construire des plateformes qui permettent aux équipes de livrer de manière répétée. Basé à Paris.",
+    ctaPrimary: "Voir mon travail",
     ctaSecondary: "Me contacter",
     stats: [
       { value: "6+", label: "Ans d'expérience" },
@@ -50,8 +50,8 @@ const fr: Translations = {
     headline: "À propos",
     subheadline: "Livrer des produits IA avec des bases solides",
     paragraphs: [
-      "Je travaille en IA appliquée chez Mistral à Paris. Je pars d’une tâche manuelle et je développe un prototype que les utilisateurs peuvent tester sur leurs propres cas.",
-      "Avant Mistral, j’ai créé des outils de traduction de documents, de recherche et de transcription en direct. Je m’intéresse à la façon dont ces systèmes traitent les données imparfaites du quotidien.",
+      "Je livre rapidement sans compromettre la qualité. Pour les produits IA, cela signifie des bases solides : des APIs propres, des pipelines testables, des systèmes observables et des déploiements conscients des coûts.",
+      "Je me concentre sur la transformation des capacités LLM/ML en fonctionnalités produit fiables, l'alignement avec les parties prenantes et la construction de plateformes qui permettent aux équipes de livrer de manière répétée. Depuis Paris, je travaille à l'intersection de l'ingénierie IA et du développement produit scalable.",
       "Avec un Master de l'ESCP Europe (GMAT 730, 96e percentile), je combine une exécution technique approfondie avec un sens des affaires. J'ai cofondé une startup IA, dirigé des équipes distantes sur plusieurs fuseaux horaires et généré des revenus à six chiffres en quelques mois après le lancement.",
     ],
     highlights: [

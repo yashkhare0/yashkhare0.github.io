@@ -22,7 +22,7 @@ const de: Translations = {
   nav: {
     home: "Start",
     about: "Über mich",
-    work: "Erfahrung",
+    work: "Arbeit",
     education: "Ausbildung",
     skills: "Skills",
     projects: "Projekte",
@@ -30,16 +30,16 @@ const de: Translations = {
     praise: "Referenzen",
     contact: "Kontakt",
     backToTop: "Nach oben",
-    explore: "Weiter scrollen",
+    explore: "Entdecken",
   },
   hero: {
     greeting: "Hallo, ich bin",
     name: "Yash Khare",
     tagline: "Senior KI-Softwareingenieur",
     description:
-      "Bei Mistral in Paris arbeite ich an angewandter KI. Aus Alltagsaufgaben entstehen in wenigen Wochen testbare Prototypen.",
-    ctaPrimary: "Projekte",
-    ctaSecondary: "Kontakt",
+      "Ich liefere schnell, ohne bei der Qualität Kompromisse einzugehen. LLM/ML-Fähigkeiten in zuverlässige Produktfeatures umwandeln, Plattformen bauen, die Teams wiederholbar liefern lassen. Ansässig in Paris.",
+    ctaPrimary: "Meine Arbeit ansehen",
+    ctaSecondary: "Kontakt aufnehmen",
     stats: [
       { value: "6+", label: "Jahre Erfahrung" },
       { value: "13", label: "Produkte geliefert" },
@@ -50,8 +50,8 @@ const de: Translations = {
     headline: "Über mich",
     subheadline: "KI-Produkte mit soliden Grundlagen liefern",
     paragraphs: [
-      "Bei Mistral in Paris arbeite ich an angewandter KI. Ich nehme eine manuelle Aufgabe als Ausgangspunkt und entwickle einen Prototyp, den Nutzer mit ihren eigenen Daten testen können.",
-      "Vor Mistral habe ich Tools für Dokumentübersetzung, Suche und Live-Transkription entwickelt. Mich interessiert, wie gut diese Systeme mit Eingaben aus dem Alltag zurechtkommen.",
+      "Ich liefere schnell, ohne bei der Qualität Kompromisse einzugehen. Für KI-Produkte bedeutet das: saubere APIs, testbare Pipelines, beobachtbare Systeme und kostenbewusste Deployments.",
+      "Ich konzentriere mich darauf, LLM/ML-Fähigkeiten in zuverlässige Produktfeatures umzuwandeln, mich mit Stakeholdern abzustimmen und Plattformen zu bauen, die Teams wiederholbar liefern lassen. Von Paris aus arbeite ich an der Schnittstelle von KI-Engineering und skalierbarer Produktentwicklung.",
       "Mit einem Master der ESCP Europe (GMAT 730, 96. Perzentil) verbinde ich tiefgreifende technische Umsetzung mit Geschäftssinn. Ich habe ein KI-Startup mitgegründet, Remote-Teams über Zeitzonen hinweg geleitet und innerhalb weniger Monate nach dem Start sechsstellige Umsätze generiert.",
     ],
     highlights: [

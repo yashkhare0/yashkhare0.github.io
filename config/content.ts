@@ -20,7 +20,7 @@ export const heroContent = {
   name: "Yash Khare",
   tagline: "Senior AI Software Engineer",
   description:
-    "I build AI products at Mistral in Paris.",
+    "I ship fast without gambling with quality. Turning LLM/ML capabilities into reliable product features, building platforms that let teams ship repeatedly. Based in Paris.",
   cta: {
     primary: { label: "View My Work", section: "projects" },
     secondary: { label: "Get in Touch", section: "contact" },
@@ -40,8 +40,8 @@ export const aboutContent = {
   headline: "About Me",
   subheadline: "Shipping AI products with solid foundations",
   paragraphs: [
-    "I work in applied AI at Mistral in Paris. I start with a task someone does by hand and build a prototype they can try on their own work.",
-    "Before Mistral, I built tools for document translation, search and live transcription. I care about how well a system handles the messy inputs people actually give it.",
+    "I ship fast without gambling with quality. For AI products, that means solid foundations: clean APIs, testable pipelines, observable systems, and cost-aware deployments.",
+    "I focus on turning LLM/ML capabilities into reliable product features, aligning with stakeholders, and building platforms that let teams ship repeatedly. Based in Paris, I work at the intersection of AI engineering and scalable product development.",
     "With a Master's from ESCP Europe (GMAT 730, 96th percentile), I combine deep technical execution with business acumen. I've co-founded an AI startup, led remote teams across time zones, and generated six-figure revenues within months of launch.",
   ],
   highlights: [
