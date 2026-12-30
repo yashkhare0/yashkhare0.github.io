@@ -265,6 +265,9 @@ body:has(.portfolio) .chat-launch svg {
   width: min(139vw, 224svh);
   transform-origin: left bottom;
 }
+.portrait-cel {
+  position: relative;
+}
 .closeup img {
   width: 100%;
   height: auto;
@@ -309,7 +312,7 @@ body:has(.portfolio) .chat-launch svg {
   #hero::after {
     content: "";
     display: block;
-    height: 140svh;
+    height: 278svh;
   }
   .stage {
     position: sticky;
@@ -351,8 +354,8 @@ body:has(.portfolio) .chat-launch svg {
   }
   .stage .hero-scroll {
     display: inline-flex;
-    z-index: 3;
-    bottom: 4.8%;
+    z-index: 4;
+    bottom: 5.5%;
     visibility: hidden;
     padding: 0 22px;
     background: var(--bg-primary);
@@ -721,5 +724,175 @@ body:has(.portfolio) .chat-launch svg {
   }
   .stage .hero-actions a {
     font-size: 11.5px;
+  }
+}
+
+.sleepy-eyes,
+.dream {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.sleepy-eyes {
+  width: 100%;
+  height: 100%;
+}
+.dream {
+  z-index: 3;
+  display: none;
+}
+@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .dream {
+    display: block;
+    visibility: visible;
+  }
+  .thoughts {
+    position: absolute;
+    left: 25%;
+    top: 43%;
+    width: 1vmin;
+    height: 1vmin;
+  }
+  .thoughts i {
+    position: absolute;
+    width: 1.55vmin;
+    height: 1.55vmin;
+    border-radius: 50%;
+    background: #fffdf1;
+    box-shadow: 0 1px 5px #98601930;
+    visibility: hidden;
+  }
+  .thoughts i:nth-child(2) {
+    left: -3vmin;
+    top: -4vmin;
+    width: 3vmin;
+    height: 3vmin;
+  }
+  .thoughts i:nth-child(3) {
+    left: -1vmin;
+    top: -11vmin;
+    width: 5vmin;
+    height: 5vmin;
+  }
+  .sky,
+  .horizon,
+  .air {
+    position: absolute;
+    inset: 0;
+  }
+  .sky {
+    clip-path: circle(0% at 29% 24%);
+    background: #ffd499;
+    overflow: clip;
+  }
+  .horizon {
+    background: 74% center/cover no-repeat url(/studio/paris.webp);
+    transform-origin: 62% 56%;
+  }
+  .air {
+    perspective: 105vmax;
+    perspective-origin: 50% 45%;
+  }
+
+  .paper {
+    position: absolute;
+    left: 43%;
+    top: 50%;
+    width: min(16vw, 25vh);
+    aspect-ratio: 2.1;
+    transform-style: preserve-3d;
+  }
+  .paper::before,
+  .paper::after,
+  .paper b {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #ffdfa4, #fffbed 62%);
+    clip-path: polygon(0 0, 100% 50%, 15% 50%);
+    transform: rotateX(-26deg);
+  }
+  .paper::after {
+    transform: rotateX(22deg);
+    background: linear-gradient(165deg, #eda452, #fff6cf 75%);
+    clip-path: polygon(0 100%, 100% 50%, 15% 50%);
+  }
+  .paper b {
+    transform: rotateX(-90deg);
+    background: #b57436;
+    clip-path: polygon(15% 85%, 100% 50%, 15% 50%);
+  }
+  .glint {
+    position: absolute;
+    width: 8%;
+    aspect-ratio: 1;
+    top: -1%;
+    left: 67%;
+    background: #fffdec;
+    clip-path: polygon(50% 0, 57% 41%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 41%);
+  }
+  .glider {
+    position: absolute;
+    width: min(72vw, 112svh);
+    aspect-ratio: 1942/809;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+  }
+  .pilot {
+    position: absolute;
+    inset: 0;
+    background: center/contain no-repeat url(/studio/pilot.webp);
+  }
+  .cloud {
+    position: absolute;
+    pointer-events: none;
+    background: center/contain no-repeat url(/studio/cloud.webp);
+    aspect-ratio: 3;
+  }
+  .cloud.high {
+    width: 40vmax;
+    top: 3%;
+    left: 0;
+  }
+  .cloud.low {
+    width: 47vmax;
+    bottom: -12%;
+    left: 0;
+  }
+  .cloud.foreground {
+    width: 72vmax;
+    bottom: -14%;
+    left: 0;
+    filter: blur(3px);
+  }
+  .cloud.wake {
+    width: 85vmax;
+    top: -12%;
+    left: 0;
+    filter: blur(5px);
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .thoughts {
+      left: 34%;
+      top: 46%;
+    }
+    .horizon {
+      background-position: 82% 50%;
+    }
+    .glider {
+      width: 96vw;
+    }
+    .cloud.high {
+      top: 8%;
+      width: 30vmax;
+    }
+    .cloud.low {
+      bottom: 0;
+    }
+    .cloud.foreground {
+      bottom: -5%;
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { dream } from "./dream-motion"
 import { gsap } from "gsap"
 
 export function enterStudio() {
@@ -6,7 +7,7 @@ export function enterStudio() {
     .timeline({ defaults: { ease: "power3.out", duration: 0.92 } })
     .from(".hero-copy h1 > *", { clipPath: "inset(-20% 105% -30% -20%)", stagger: 0.11 }, 0)
     .from(
-      ".closeup img",
+      ".portrait-cel",
       { yPercent: 8, rotation: 3, transformOrigin: "25% bottom", duration: 1.25 },
       0
     )
@@ -80,12 +81,13 @@ export function scrollStudio() {
       0.26
     )
     .to(
-      ".closeup img",
+      ".portrait-cel",
       { filter: "drop-shadow(0px 9px 5px rgba(77,36,11,0.3))", duration: 0.32 },
       0.22
     )
     .to(".rays", { scale: 1.65, autoAlpha: 0, duration: 0.16 }, 0)
   revealRoom(film)
+  dream(film)
   return () => {
     stage.style.removeProperty("--stage-height")
   }
@@ -123,7 +125,6 @@ function revealRoom(film: gsap.core.Timeline) {
     )
     .fromTo(".hero-scroll", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, 0.68)
 
-  // Keep the background moving after the sticky stage releases into the work.
   gsap.fromTo(
     ".hero-scroll",
     { autoAlpha: 1 },
@@ -133,14 +134,4 @@ function revealRoom(film: gsap.core.Timeline) {
       scrollTrigger: { trigger: "#hero", start: "bottom bottom", end: "bottom 85%", scrub: true },
     }
   )
-  gsap.to(".room", {
-    yPercent: 26,
-    ease: "none",
-    scrollTrigger: {
-      trigger: "#hero",
-      start: "bottom bottom",
-      end: "bottom top",
-      scrub: true,
-    },
-  })
 }
