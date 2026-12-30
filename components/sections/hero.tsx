@@ -1,5 +1,6 @@
 "use client"
 
+import { Dream, SleepyEyes } from "./dream"
 import Image from "next/image"
 import { useTranslation } from "@/lib/i18n"
 import { ArrowDown, ArrowRight } from "lucide-react"
@@ -28,7 +29,16 @@ export function Hero() {
             </div>
           </div>
           <div className="closeup">
-            <Image src="/studio/wide.webp" alt="Yash & Litchu" width={2172} height={724} priority />
+            <div className="portrait-cel">
+              <Image
+                src="/studio/wide.webp"
+                alt="Yash & Litchu"
+                width={2172}
+                height={724}
+                priority
+              />
+              <SleepyEyes />
+            </div>
             <svg className="rays" viewBox="0 0 80 82" aria-hidden="true">
               <path d="M7 72 Q24 69 40 72" />
               <path d="M29 30 L52 50" />
@@ -49,6 +59,7 @@ export function Hero() {
         </div>
         <div className="vine near" aria-hidden="true" />
         <div className="vine far" aria-hidden="true" />
+        <Dream />
         <a className="hero-scroll" href="#projects">
           {nav.explore} <ArrowDown size={16} />
         </a>
