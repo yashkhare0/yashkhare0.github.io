@@ -30,7 +30,7 @@ Currently based in Paris, Yash holds a Master's in Management (Innovation & High
 - [Cosma](https://cosma.app): AI-powered business assistant that helps teams manage workflows, automate repetitive tasks, and surface insights from company data.
 - [Radar](https://radar.apx.team): Internal intelligence tool for monitoring and analyzing market signals, competitive landscape, and industry trends.
 - [Translate](https://translate.apx.team): COSMO's highest adopted internal platform of 2025, reaching 25% usage without any marketing. Built with Next.js, FastAPI, Azure.
-- [Voko — CLI for i18n](https://yashkhare0.github.io/voko/): Interactive CLI tool for managing internationalization in JavaScript and TypeScript projects. Open source, published on npm. Supports Google Translate, DeepL, LibreTranslate, and Yandex.
+- [Voko — CLI for i18n](https://yashkhare.space/voko/): Interactive CLI tool for managing internationalization in JavaScript and TypeScript projects. Open source, published on npm. Supports Google Translate, DeepL, LibreTranslate, and Yandex.
 - [Voko — GitHub Repository](https://github.com/yashkhare0/voko): Source code for Voko, the i18n CLI tool.
 
 ## Skills

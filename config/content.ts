@@ -340,7 +340,7 @@ export const projects: Project[] = [
     description:
       "Interactive CLI tool for managing i18n in JavaScript and TypeScript projects. Supports Google Translate, DeepL, LibreTranslate, and Yandex out of the box. Published on npm as @yashkhare0/voko-cli.",
     tags: ["CLI", "i18n", "TypeScript", "Open Source", "npm"],
-    liveUrl: "https://yashkhare0.github.io/voko/",
+    liveUrl: "https://yashkhare.space/voko/",
     githubUrl: "https://github.com/yashkhare0/voko",
     year: "2025",
   },
