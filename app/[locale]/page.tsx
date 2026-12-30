@@ -15,6 +15,7 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { animatePortfolio } from "@/components/effects/portfolio-motion"
 import "@/styles/studio.css"
+import "@/styles/chapters.css"
 
 export default function Home() {
   const main = useRef<HTMLElement>(null)

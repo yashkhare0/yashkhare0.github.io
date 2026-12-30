@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { Scene } from "./chapter-art"
 import { Mail, Github, Linkedin, ArrowUpRight, ArrowUp } from "lucide-react"
 import { socialLinks, siteConfig } from "@/config/content"
 import { useTranslation } from "@/lib/i18n"
@@ -9,53 +9,6 @@ const iconMap: Record<string, React.ReactNode> = {
   mail: <Mail size={18} />,
   github: <Github size={18} />,
   linkedin: <Linkedin size={18} />,
-}
-
-function Studio() {
-  const surface = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    const canvas = surface.current
-    if (!canvas) return
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)")
-    let controller: AbortController | undefined
-    const update = () => {
-      controller?.abort()
-      canvas.dataset.ready = "false"
-      if (!motion.matches) return
-      controller = new AbortController()
-      const { signal } = controller
-      import("@/components/effects/companion")
-        .then(({ mountCompanion }) => {
-          if (!signal.aborted) return mountCompanion(canvas, signal)
-        })
-        .catch(() => {
-          // The local still remains visible if WebGL or the model is unavailable.
-          if (!signal.aborted) canvas.dataset.ready = "false"
-        })
-    }
-    motion.addEventListener("change", update)
-    const view = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          view.disconnect()
-          update()
-        }
-      },
-      { rootMargin: "450px" }
-    )
-    view.observe(canvas)
-    return () => {
-      view.disconnect()
-      motion.removeEventListener("change", update)
-      controller?.abort()
-    }
-  }, [])
-
-  return (
-    <div className="companion" aria-hidden="true">
-      <canvas ref={surface} />
-    </div>
-  )
 }
 
 export function Contact() {
@@ -72,7 +25,6 @@ export function Contact() {
       </span>
 
       <div className="relative z-10 max-w-2xl mx-auto px-6 sm:px-8 text-center">
-        <Studio />
         <h2
           className="font-serif text-4xl sm:text-5xl md:text-6xl mb-3"
           style={{ color: "var(--text-primary)" }}
@@ -88,13 +40,13 @@ export function Contact() {
         </p>
 
         {/* CTA */}
-        <a href={`mailto:${siteConfig.email}`} className="btn-gold inline-flex mb-14">
+        <a href={`mailto:${siteConfig.email}`} className="btn-gold inline-flex mb-6">
           <Mail size={15} />
           <span>{t.contact.ctaLabel}</span>
         </a>
 
         {/* Social links — horizontal */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           {socialLinks.map((link) => (
             <a
               key={link.name}
@@ -119,27 +71,16 @@ export function Contact() {
         </div>
       </div>
 
-      {/* Back to top — centered, matching Hero's Explore indicator */}
-      <a
-        href="#hero"
-        className="absolute bottom-14 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer bg-transparent border-none"
-        aria-label={t.common.backToTop}
-      >
-        <ArrowUp size={14} style={{ color: "var(--accent-gold)" }} />
-        <span
-          className="font-mono text-[10px] uppercase tracking-[0.2em]"
-          style={{ color: "var(--text-tertiary)" }}
-        >
-          {t.common.backToTop}
-        </span>
-      </a>
-
-      {/* Footer */}
-      <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center px-6 sm:px-8">
-        <span className="font-mono text-xs" style={{ color: "var(--text-tertiary)" }}>
+      <Scene name="night" />
+      <footer>
+        <span>
           &copy; {new Date().getFullYear()} {siteConfig.name}
         </span>
-      </div>
+        <a href="#hero">
+          {t.common.backToTop}
+          <ArrowUp size={18} />
+        </a>
+      </footer>
     </section>
   )
 }

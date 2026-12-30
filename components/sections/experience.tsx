@@ -1,5 +1,6 @@
 "use client"
 
+import { ChapterArt } from "./chapter-art"
 import { MapPin, Calendar, ChevronRight } from "lucide-react"
 import { experiences } from "@/config/content"
 import { useTranslation } from "@/lib/i18n"
@@ -23,6 +24,7 @@ export function Experience() {
           <p className="font-body text-lg mt-2" style={{ color: "var(--text-secondary)" }}>
             {t.experience.subheadline}
           </p>
+          <ChapterArt name="case" />
         </div>
 
         {/* Timeline */}

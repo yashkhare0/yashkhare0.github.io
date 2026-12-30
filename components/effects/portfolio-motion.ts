@@ -1,4 +1,5 @@
 import { enterStudio, scrollStudio } from "./hero-motion"
+import { MotionPathPlugin } from "gsap/MotionPathPlugin"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -50,7 +51,7 @@ function revealWork(page: HTMLElement) {
     },
   })
   for (const row of page.querySelectorAll(
-    ".timeline-item, .project-row, #blog .card-editorial, #testimonials blockquote"
+    ".timeline-item, .project-row, .journal article, .degree, .bio-note"
   )) {
     gsap.from(row.matches(".project-row") ? row.firstElementChild : row, {
       y: 74,
@@ -65,31 +66,85 @@ function revealWork(page: HTMLElement) {
       },
     })
   }
-  gsap.from("#education .grid > *", {
-    y: 75,
-    rotation: (i) => (i % 2 ? 3 : -3),
-    stagger: 0.13,
-    ease: "power2.out",
-    scrollTrigger: {
-      trigger: "#education .grid",
+}
+
+function illustrate(page: HTMLElement) {
+  gsap.registerPlugin(MotionPathPlugin)
+  for (const scene of page.querySelectorAll(".scene")) {
+    const night = scene.classList.contains("night")
+    const trigger = {
+      trigger: scene,
       start: "top bottom",
-      end: "top 53%",
+      end: night ? "bottom bottom" : "center center",
       scrub: 0.35,
-    },
-  })
-  gsap.from(".original-portrait", {
-    rotation: -12,
-    scale: 0.74,
-    xPercent: -18,
-    clipPath: "inset(0 100% 0 0)",
+    }
+    gsap.from(scene, {
+      clipPath: night ? "inset(40% 42% 0% 42% round 44%)" : "inset(14% 30% 14% 30% round 45%)",
+      ease: "power2.out",
+      scrollTrigger: trigger,
+    })
+    gsap.from(scene.querySelector("img"), {
+      scale: 1.28,
+      yPercent: night ? 8 : -9,
+      ease: "none",
+      scrollTrigger: { ...trigger, end: night ? "bottom bottom" : "bottom top" },
+    })
+  }
+  page.querySelectorAll(".chapter-art").forEach(flyAround)
+  gsap.from(".letters", {
+    rotation: -9,
+    yPercent: 20,
+    scale: 0.82,
     ease: "power2.out",
     scrollTrigger: {
-      trigger: ".original-portrait",
-      start: "top bottom",
-      end: "center 55%",
-      scrub: 0.4,
+      trigger: "#testimonials",
+      start: "top 82%",
+      end: "top 12%",
+      scrub: 0.38,
     },
   })
+}
+
+function flyAround(art: Element) {
+  const section = art.closest("section") ?? art
+  const direction = section.id === "education" ? 1 : -1
+  const path = art.querySelector<SVGPathElement>(".air-route")
+  if (!path) return
+  const image = art.querySelector("img")
+  gsap.set(art.querySelector(".route-plane"), { visibility: "visible", svgOrigin: "0 0" })
+  gsap
+    .timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: section,
+        start: () => (window.innerWidth < 1024 ? "top bottom" : "top 85%"),
+        end: () =>
+          window.innerWidth < 1024
+            ? "+=" + String(art.clientWidth + window.innerHeight + 180)
+            : "bottom 20%",
+        invalidateOnRefresh: true,
+        scrub: 0.4,
+      },
+    })
+    .to(
+      art.querySelector(".route-plane"),
+      { motionPath: { path, autoRotate: true }, duration: 1 },
+      0
+    )
+    .fromTo(
+      image,
+      { rotation: direction * 26, yPercent: 22, scale: 0.7, rotationY: direction * 45 },
+      {
+        rotation: -6 * direction,
+        yPercent: 3,
+        rotationY: 0,
+        scale: 1,
+        duration: 0.32,
+        ease: "power2.out",
+      },
+      0
+    )
+    .to(image, { yPercent: -9, rotation: 10 * direction, duration: 0.68 }, 0.32)
 }
 
 function trackProjects(page: HTMLElement) {
@@ -130,6 +185,7 @@ export function animatePortfolio(page: HTMLElement) {
       showcase(page)
       revealChapters(page)
       revealWork(page)
+      illustrate(page)
     },
     page
   )
@@ -232,9 +288,9 @@ function showcase(page: HTMLElement) {
       "--travel": 1,
       ease: "none",
       scrollTrigger: {
-        trigger: "#contact",
+        trigger: ".toolbox",
         start: "top bottom",
-        end: "bottom bottom",
+        end: "center center",
         scrub: 0.4,
       },
     }
