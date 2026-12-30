@@ -1,15 +1,32 @@
 import type { Translations } from "@/messages"
 import { siteConfig } from "@/config/content"
 
-export function portfolioAnswer(question: string, t: Translations) {
-  const { chat } = t
-  const text = question.trim().toLowerCase()
+function asksAboutPronouns(text: string) {
+  const subject =
+    /\b(litchu|are you|you are|your|bist du|du bist|dein(?:e|en)?|es-tu|tu es|tes|ton)\b/.test(text)
+  const topic =
+    /\b(pronouns?|gender|girl|boy|female|male|pronomen|geschlecht|hündin|mädchen|junge|pronoms?|fille|garçon|chienne|femelle|mâle)\b/.test(
+      text
+    )
+  return subject && topic
+}
+
+function introduceLitchu(text: string, chat: Translations["chat"]) {
+  if (asksAboutPronouns(text)) return chat.pronouns
   if (
     /who (are you|is litchu)|wer (bist du|ist litchu)|qui (es-tu|est litchu)|^(hi|hello|hey|bonjour|salut|hallo)?[ ,]*litchu[!?.]*$|^(hi|hello|bonjour|hallo)[!.]*$/.test(
       text
     )
   )
     return chat.identity
+  return null
+}
+
+export function portfolioAnswer(question: string, t: Translations) {
+  const { chat } = t
+  const text = question.trim().toLowerCase()
+  const introduction = introduceLitchu(text, chat)
+  if (introduction) return introduction
   if (/contact|email|mail|reach|kontakt|hire|joindre/.test(text))
     return chat.contact + " " + siteConfig.email
   if (/employer|works? for|arbeitgeber|employeur|entreprise actuelle/.test(text))

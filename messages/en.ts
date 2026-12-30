@@ -21,6 +21,7 @@ const en: Translations = {
     email: "Email Yash",
     prompts: ["What’s Yash working on?","Which project should I see first?","What’s in his tech stack?"],
     identity: "I’m Litchu, Yash’s AI dog. I answer questions about his work and take my naps very seriously.",
+    pronouns: "I’m a girl! My pronouns are she/her.",
     now: "Yash is an Applied AI Engineer in Paris. He’s testing how coding agents can help with everyday development tasks.",
     pick: "I’d start with Drio. Yash co-founded it so people could build AI apps without writing code.",
     tech: "Here’s what’s in Yash’s toolbox.",
