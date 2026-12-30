@@ -1,8 +1,10 @@
 import {
+  BufferGeometry,
   Color,
   DirectionalLight,
   Group,
   HemisphereLight,
+  Material,
   Mesh,
   MeshStandardMaterial,
   Object3D,
@@ -112,15 +114,18 @@ export async function mountCompanion(canvas: HTMLCanvasElement, signal: AbortSig
   pivot.add(model)
   model.position.y = -1.13
   scene.add(pivot)
-  startRendering(canvas, renderer, scene, camera, pivot, joints, signal)
+  startRendering(renderer, { scene, camera, pivot, joints }, signal)
   signal.addEventListener(
     "abort",
     () => {
+      // Several meshes share each enamel finish in the exported scene.
+      const finishes = new Set<Material>()
       model.traverse((part) => {
         if (!(part instanceof Mesh)) return
-        part.geometry.dispose()
-        part.material.dispose()
+        if (part.geometry instanceof BufferGeometry) part.geometry.dispose()
+        if (part.material instanceof Material) finishes.add(part.material)
       })
+      finishes.forEach((finish) => finish.dispose())
       disposeLights()
       renderer.dispose()
       canvas.width = canvas.height = 0
@@ -129,15 +134,16 @@ export async function mountCompanion(canvas: HTMLCanvasElement, signal: AbortSig
   )
 }
 
-function startRendering(
-  canvas: HTMLCanvasElement,
-  renderer: WebGLRenderer,
-  scene: Scene,
-  camera: OrthographicCamera,
-  pivot: Group,
-  joints: ReturnType<typeof rig>,
-  signal: AbortSignal
-) {
+interface Studio {
+  scene: Scene
+  camera: OrthographicCamera
+  pivot: Group
+  joints: ReturnType<typeof rig>
+}
+
+function startRendering(renderer: WebGLRenderer, studio: Studio, signal: AbortSignal) {
+  const { scene, camera, pivot, joints } = studio
+  const canvas = renderer.domElement
   let visible = false,
     frame = 0,
     x = 0,
