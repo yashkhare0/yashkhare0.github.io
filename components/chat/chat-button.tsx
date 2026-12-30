@@ -6,8 +6,11 @@ import { MessageCircle } from "lucide-react"
 export function ChatButton({ label }: { label: string }) {
   return (
     <Trigger className="chat-launch" aria-label={label}>
-      <MessageCircle size={19} strokeWidth={1.7} />
-      <span>{label}</span>
+      <span className="litchu-face" aria-hidden="true" />
+      <MessageCircle size={17} strokeWidth={2} aria-hidden="true" />
+      <span className="chat-hint" aria-hidden="true">
+        {label}
+      </span>
     </Trigger>
   )
 }

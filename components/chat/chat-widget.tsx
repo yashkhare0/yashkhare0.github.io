@@ -1,10 +1,21 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { siteConfig } from "@/config/content"
+import { portfolioAnswer } from "./portfolio-answer"
+import { projects, siteConfig } from "@/config/content"
 import type { Translations } from "@/messages"
 import * as Dialog from "@radix-ui/react-dialog"
-import { ArrowUp, ArrowUpRight, Mail, X } from "lucide-react"
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Layers,
+  Code2,
+  Mail,
+  PawPrint,
+  RotateCcw,
+  Send,
+  X,
+} from "lucide-react"
 
 type Message = {
   role: "user" | "assistant"
@@ -12,40 +23,40 @@ type Message = {
   fallback?: boolean
 }
 
-function portfolioAnswer(question: string, t: Translations) {
-  const text = question.toLowerCase()
-  const project = t.projects.items.find((p) =>
-    text.includes(p.title.toLowerCase().split(/[. -]/)[0])
+const promptIcons = [BriefcaseBusiness, Layers, Code2]
+const featured = projects.filter((project) => project.image && project.liveUrl)
+
+function ChatTurn({ message, chat }: { message: Message; chat: Translations["chat"] }) {
+  if (message.role === "user") return <p className="user">{message.content}</p>
+  const answer = message.content.toLowerCase()
+  return (
+    <div className="assistant">
+      <PawPrint size={17} className="reply-paw" aria-hidden="true" />
+      <div>
+        {message.fallback && <small>{chat.offline}</small>}
+        <p>{message.content}</p>
+        {featured
+          .filter((p) => answer.includes(p.title.toLowerCase()))
+          .map((p) => (
+            <a key={p.id} href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+              {p.title} <ArrowUpRight size={15} />
+            </a>
+          ))}
+      </div>
+    </div>
   )
-  if (project) return project.title + " — " + project.description
-  if (/contact|email|mail|reach|kontakt|hire|joindre/.test(text))
-    return siteConfig.email
-  if (/tech|stack|skill|compétence|python/.test(text))
-    return t.about.highlights
-      .slice(0, 2)
-      .map((h) => h.description)
-      .join("\n")
-  if (/project|projet|projekt|built|build/.test(text))
-    return t.projects.items
-      .slice(0, 2)
-      .map((p) => p.title + " — " + p.description)
-      .join("\n\n")
-  if (/school|stud|education|univers|école|formation/.test(text))
-    return t.about.education
-      .map((e) => e.degree + " — " + e.institution)
-      .join("\n")
-  const job =
-    t.experience.items.find((item) =>
-      text.includes(item.company.toLowerCase().split(" ")[0])
-    ) ??
-    (/work|based|paris|job|where|travail|fait|arbeit|macht|experience/.test(
-      text
-    )
-      ? t.experience.items[0]
-      : null)
-  return job
-    ? [job.company, job.role, job.location, ...job.highlights].join("\n")
-    : t.chat.unknown
+}
+
+function readAnswer(data: unknown) {
+  if (
+    !data ||
+    typeof data !== "object" ||
+    !("content" in data) ||
+    typeof data.content !== "string" ||
+    !data.content.trim()
+  )
+    throw new Error("Empty answer")
+  return data.content.trim()
 }
 
 export function ChatWidget({ t }: { t: Translations }) {
@@ -55,21 +66,19 @@ export function ChatWidget({ t }: { t: Translations }) {
   const log = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const chat = t.chat
+  const started = history.length > 0
 
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight
-  }, [history, busy])
+    if (log.current) log.current.scrollTop = started ? log.current.scrollHeight : 0
+  }, [history, busy, started])
 
   async function send(question: string) {
     if (!question.trim() || busy) return
-    const next: Message[] = [
-      ...history,
-      { role: "user", content: question.trim() },
-    ]
+    const next: Message[] = [...history, { role: "user", content: question.trim() }]
     setHistory(next)
     setDraft("")
     setBusy(true)
-    input.current?.focus()
+    if (window.matchMedia("(pointer: fine)").matches) input.current?.focus()
     try {
       const response = await fetch("/api/chat/", {
         method: "POST",
@@ -78,9 +87,7 @@ export function ChatWidget({ t }: { t: Translations }) {
         signal: AbortSignal.timeout(22000),
       })
       if (!response.ok) throw new Error("Chat unavailable")
-      const { content }: { content: unknown } = await response.json()
-      if (typeof content !== "string" || !content.trim())
-        throw new Error("Empty answer")
+      const content = readAnswer(await response.json())
       setHistory([...next, { role: "assistant", content }])
     } catch {
       setHistory([
@@ -101,42 +108,83 @@ export function ChatWidget({ t }: { t: Translations }) {
       <Dialog.Overlay className="chat-overlay" />
       <Dialog.Content
         className="chat-panel"
+        data-started={started}
+        data-busy={busy}
         onOpenAutoFocus={(event) => {
-          event.preventDefault()
-          input.current?.focus()
-          if (log.current) log.current.scrollTop = log.current.scrollHeight
+          if (window.matchMedia("(pointer: fine)").matches) {
+            event.preventDefault()
+            input.current?.focus()
+          }
+          if (log.current && started) log.current.scrollTop = log.current.scrollHeight
         }}
       >
         <div className="chat-heading">
-          <Dialog.Title>{chat.title}</Dialog.Title>
-          <Dialog.Close aria-label={chat.close}>
+          <div className="chat-panorama" aria-hidden="true" />
+          <span className="litchu-face" aria-hidden="true" />
+          <Dialog.Title>
+            {started ? (
+              chat.title
+            ) : (
+              <>
+                {chat.hello} <em>Litchu</em>
+              </>
+            )}
+          </Dialog.Title>
+          {started && (
+            <button
+              className="chat-reset"
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setHistory([])
+                setDraft("")
+                input.current?.focus()
+              }}
+              aria-label={chat.reset}
+              title={chat.reset}
+            >
+              <RotateCcw size={17} />
+            </button>
+          )}
+          <Dialog.Close className="chat-close" aria-label={chat.close}>
             <X size={20} />
           </Dialog.Close>
         </div>
-        <Dialog.Description>{chat.disclosure}</Dialog.Description>
-        <div role="log" ref={log} className="chat-log" aria-live="polite">
-          {history.length === 0 && (
-            <>
-              <h3>{chat.intro}</h3>
-              {chat.prompts.map((q) => (
-                <button key={q} type="button" onClick={() => void send(q)}>
-                  {q}
-                  <ArrowUpRight size={16} />
-                </button>
-              ))}
-            </>
+        <div className="chat-scroll" ref={log} data-lenis-prevent="">
+          {!started && (
+            <div className="chat-welcome">
+              <p>{chat.intro}</p>
+              {chat.prompts.map((question, index) => {
+                const Icon = promptIcons.at(index) ?? PawPrint
+                return (
+                  <button key={question} type="button" onClick={() => void send(question)}>
+                    <Icon size={18} aria-hidden="true" />
+                    {question}
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </button>
+                )
+              })}
+            </div>
           )}
-          {history.map((m, i) => (
-            <p key={i} className={m.role}>
-              {m.fallback && <small>{chat.offline}</small>}
-              {m.content}
-            </p>
-          ))}
-          {busy && <p role="status">{chat.thinking}</p>}
+          <div role="log" className="chat-log" aria-live="polite">
+            {history.map((m, i) => (
+              <ChatTurn key={i} message={m} chat={chat} />
+            ))}
+            {busy && (
+              <p role="status">
+                {chat.thinking}
+                <span aria-hidden="true">
+                  {[0, 1, 2].map((n) => (
+                    <PawPrint key={n} size={14} />
+                  ))}
+                </span>
+              </p>
+            )}
+          </div>
         </div>
         <form
-          onSubmit={(e) => {
-            e.preventDefault()
+          onSubmit={(event) => {
+            event.preventDefault()
             void send(draft)
           }}
         >
@@ -146,20 +194,19 @@ export function ChatWidget({ t }: { t: Translations }) {
             maxLength={500}
             placeholder={chat.placeholder}
             aria-label={chat.placeholder}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(event) => setDraft(event.target.value)}
           />
-          <button
-            type="submit"
-            disabled={!draft.trim() || busy}
-            aria-label={chat.send}
-          >
-            <ArrowUp size={19} />
+          <button type="submit" disabled={!draft.trim() || busy} aria-label={chat.send}>
+            <Send size={19} />
           </button>
         </form>
-        <a href={"mailto:" + siteConfig.email}>
-          <Mail size={14} />
-          {chat.email}
-        </a>
+        <div className="chat-foot">
+          <Dialog.Description>{chat.disclosure}</Dialog.Description>
+          <a href={"mailto:" + siteConfig.email}>
+            <Mail size={15} />
+            {chat.email}
+          </a>
+        </div>
       </Dialog.Content>
     </Dialog.Portal>
   )
