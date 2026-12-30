@@ -24,7 +24,7 @@ export function Skills() {
     >
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number */}
-        <span aria-hidden="true" className="section-number">04</span>
+        <span aria-hidden="true" className="section-number">05</span>
 
         {/* Heading with inline count */}
         <div className="mb-10">

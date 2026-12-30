@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import { Mail, Github, Linkedin, ArrowUpRight, ArrowUp } from "lucide-react"
 import { socialLinks, siteConfig } from "@/config/content"
 import { useTranslation } from "@/lib/i18n"
@@ -10,18 +11,68 @@ const iconMap: Record<string, React.ReactNode> = {
   linkedin: <Linkedin size={18} />,
 }
 
+function Studio() {
+  const surface = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = surface.current
+    if (!canvas) return
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)")
+    let controller: AbortController | undefined
+    const update = () => {
+      controller?.abort()
+      canvas.dataset.ready = "false"
+      if (!motion.matches) return
+      controller = new AbortController()
+      const { signal } = controller
+      import("@/components/effects/companion")
+        .then(({ mountCompanion }) => {
+          if (!signal.aborted) return mountCompanion(canvas, signal)
+        })
+        .catch(() => {
+          // The local still remains visible if WebGL or the model is unavailable.
+          if (!signal.aborted) canvas.dataset.ready = "false"
+        })
+    }
+    motion.addEventListener("change", update)
+    const view = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          view.disconnect()
+          update()
+        }
+      },
+      { rootMargin: "450px" }
+    )
+    view.observe(canvas)
+    return () => {
+      view.disconnect()
+      motion.removeEventListener("change", update)
+      controller?.abort()
+    }
+  }, [])
+
+  return (
+    <div className="companion" aria-hidden="true">
+      <canvas ref={surface} />
+    </div>
+  )
+}
+
 export function Contact() {
   const t = useTranslation()
 
   return (
-    <section id="contact" className="section-viewport items-center justify-center relative"
+    <section
+      id="contact"
+      className="section-viewport items-center justify-center relative"
       aria-label={t.contact.headline}
     >
-      <div className="closing-silk" aria-hidden="true" />
-      <span aria-hidden="true" className="section-number" style={{ right: "auto", left: 0 }}>08</span>
+      <span aria-hidden="true" className="section-number" style={{ right: "auto", left: 0 }}>
+        08
+      </span>
 
       <div className="relative z-10 max-w-2xl mx-auto px-6 sm:px-8 text-center">
-        {/* Heading — large serif */}
+        <Studio />
         <h2
           className="font-serif text-4xl sm:text-5xl md:text-6xl mb-3"
           style={{ color: "var(--text-primary)" }}
@@ -37,10 +88,7 @@ export function Contact() {
         </p>
 
         {/* CTA */}
-        <a
-          href={`mailto:${siteConfig.email}`}
-          className="btn-gold inline-flex mb-14"
-        >
+        <a href={`mailto:${siteConfig.email}`} className="btn-gold inline-flex mb-14">
           <Mail size={15} />
           <span>{t.contact.ctaLabel}</span>
         </a>
@@ -72,7 +120,9 @@ export function Contact() {
       </div>
 
       {/* Back to top — centered, matching Hero's Explore indicator */}
-      <a href="#hero" className="absolute bottom-14 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer bg-transparent border-none"
+      <a
+        href="#hero"
+        className="absolute bottom-14 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer bg-transparent border-none"
         aria-label={t.common.backToTop}
       >
         <ArrowUp size={14} style={{ color: "var(--accent-gold)" }} />
@@ -85,8 +135,7 @@ export function Contact() {
       </a>
 
       {/* Footer */}
-      <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center px-6 sm:px-8"
-      >
+      <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center px-6 sm:px-8">
         <span className="font-mono text-xs" style={{ color: "var(--text-tertiary)" }}>
           &copy; {new Date().getFullYear()} {siteConfig.name}
         </span>

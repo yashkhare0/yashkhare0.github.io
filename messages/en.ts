@@ -2,9 +2,9 @@ import type { Translations } from "."
 
 const en: Translations = {
   meta: {
-    title: "Yash Khare | AI Software Engineer",
+    title: "Yash Khare | Applied AI Engineer",
     description:
-      "AI Software Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Paris.",
+      "Applied AI Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Paris.",
   },
   chat: {
     title: "Ask about Yash",
@@ -17,7 +17,7 @@ const en: Translations = {
     offline: "AI unavailable · From the portfolio",
     unknown: "I couldn’t find that in the portfolio. You can email Yash below.",
     email: "Email Yash directly",
-    prompts: ["What does Yash do at Mistral?","Which projects has he built?","What’s his tech stack?"],
+    prompts: ["What is Yash working on?","Which projects has he built?","What’s his tech stack?"],
   },
   nav: {
     home: "Home",
@@ -35,7 +35,7 @@ const en: Translations = {
   hero: {
     greeting: "Hi, I'm",
     name: "Yash Khare",
-    tagline: "Senior AI Software Engineer",
+    tagline: "Applied AI Engineer",
     description:
       "I ship fast without gambling with quality. Turning LLM/ML capabilities into reliable product features, building platforms that let teams ship repeatedly. Based in Paris.",
     ctaPrimary: "View My Work",
@@ -129,13 +129,12 @@ const en: Translations = {
     subheadline: "Where I've built and shipped",
     items: [
       {
-        company: "Mistral AI",
-        role: "Applied AI",
+        company: "",
+        role: "Applied AI Engineer",
         location: "Paris, France",
         period: "Present",
         highlights: [
-          "Turn customer problems into working prototypes that teams can test in a few weeks.",
-          "Explore where coding agents and multi-step workflows help, and where a simpler tool works better.",
+          "I build and test prototypes to see where coding agents can help with everyday development tasks.",
         ],
       },
       {
@@ -157,7 +156,7 @@ const en: Translations = {
         period: "Jan 2024 - Jan 2025",
         highlights: [
           "Developed Echo, an enterprise-grade scalable RAG tool using Python, Django, and ReactJS, generating EUR 125,000 in licensing revenue in the first month",
-          "Scaled to a team of 5 to build Snap-and-Solve in 25 days using Next.js, FastAPI, integrating OpenAI, Mistral, Anthropic, and Ollama",
+          "Scaled to a team of 5 to build Snap-and-Solve in 25 days using Next.js, FastAPI, integrating OpenAI, Anthropic, and Ollama",
           "Developed an adaptive syllabus mapping engine using Keras for OCR, Neo4j for graphs, and PGVector for vector storage",
           "Implemented CI/CD pipelines with GitHub Actions, reducing deployment times by 40%. Scaled to >EUR 175,000 revenue and 10 developers in 6 months",
         ],
@@ -260,7 +259,7 @@ const en: Translations = {
       {
         title: "Snap-and-Solve",
         description:
-          "AI-powered problem solver integrating OpenAI, Mistral, Anthropic, and Ollama for open-source inference. Built in 25 days with a team of 5. Deployed on Azure Kubernetes.",
+          "AI-powered problem solver integrating OpenAI, Anthropic, and Ollama for open-source inference. Built in 25 days with a team of 5. Deployed on Azure Kubernetes.",
       },
       {
         title: "Adaptive Syllabus Mapper",

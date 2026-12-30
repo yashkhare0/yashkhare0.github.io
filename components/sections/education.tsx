@@ -8,7 +8,7 @@ export function Education() {
   return (
     <section id="education" className="section-viewport" aria-label={t.about.educationHeading}>
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
-        <span aria-hidden="true" className="section-number">03</span>
+        <span aria-hidden="true" className="section-number">04</span>
 
         <div className="mb-14">
           <h2 className="text-section-heading font-display">

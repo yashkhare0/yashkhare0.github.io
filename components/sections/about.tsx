@@ -118,7 +118,7 @@ export function About() {
     >
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number watermark */}
-        <span aria-hidden="true" className="section-number">01</span>
+        <span aria-hidden="true" className="section-number">02</span>
 
         {/* Heading — editorial style, no gold divider */}
         <div className="mb-14 relative">

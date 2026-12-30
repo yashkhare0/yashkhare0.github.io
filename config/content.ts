@@ -5,7 +5,7 @@
 
 export const siteConfig = {
   name: "Yash Khare",
-  title: "AI Software Engineer",
+  title: "Applied AI Engineer",
   email: "yash.khare.work@gmail.com",
   location: "Paris, France",
   website: "https://yashkhare.space",
@@ -18,7 +18,7 @@ export const siteConfig = {
 export const heroContent = {
   greeting: "Hi, I'm",
   name: "Yash Khare",
-  tagline: "Senior AI Software Engineer",
+  tagline: "Applied AI Engineer",
   description:
     "I ship fast without gambling with quality. Turning LLM/ML capabilities into reliable product features, building platforms that let teams ship repeatedly. Based in Paris.",
   cta: {
@@ -68,16 +68,15 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    id: "mistral",
+    id: "applied-ai",
     current: true,
     technologies: ["LLMs", "AI Agents"],
-    company: "Mistral AI",
-    role: "Applied AI",
+    company: "",
+    role: "Applied AI Engineer",
     location: "Paris, France",
     period: "Present",
     highlights: [
-      "Turn customer problems into working prototypes that teams can test in a few weeks.",
-      "Explore where coding agents and multi-step workflows help, and where a simpler tool works better.",
+      "I build and test prototypes to see where coding agents can help with everyday development tasks.",
     ],
   },
   {
@@ -109,7 +108,7 @@ export const experiences: Experience[] = [
     ],
     highlights: [
       "Developed Echo, an enterprise-grade scalable RAG tool using Python, Django, and ReactJS, generating EUR 125,000 in licensing revenue in the first month",
-      "Scaled to a team of 5 to build Snap-and-Solve in 25 days using Next.js, FastAPI, integrating OpenAI, Mistral, Anthropic, and Ollama",
+      "Scaled to a team of 5 to build Snap-and-Solve in 25 days using Next.js, FastAPI, integrating OpenAI, Anthropic, and Ollama",
       "Developed an adaptive syllabus mapping engine using Keras for OCR, Neo4j for graphs, and PGVector for vector storage",
       "Implemented CI/CD pipelines with GitHub Actions, reducing deployment times by 40%. Scaled to >EUR 175,000 revenue and 10 developers in 6 months",
     ],
@@ -262,6 +261,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "drio",
+    image: "/studio/drio.webp",
     title: "Drio",
     description:
       "No-code platform for building and publishing AI-native apps. Visual builder with 21 widget primitives, Skybridge compiler, and one-click deployment to ChatGPT, Claude, and Gemini. Co-founded as CTO.",
@@ -272,6 +272,7 @@ export const projects: Project[] = [
   },
   {
     id: "talkto",
+    image: "/studio/talkto.webp",
     title: "TalkTo",
     description:
       "Local-first communication platform for AI agents — like Slack, but for machines. Hub-and-node relay architecture enabling multi-tenant agent collaboration with 600+ tests.",
@@ -282,6 +283,7 @@ export const projects: Project[] = [
   },
   {
     id: "noll",
+    image: "/studio/noll.webp",
     title: "noll.to",
     description:
       "Privacy-first document translation built for sensitive workflows. Focused on layout retention, controlled data handling, and reliable document processing. Shipped as a SaaS product.",
@@ -356,7 +358,7 @@ export const projects: Project[] = [
     id: "snap-solve",
     title: "Snap-and-Solve",
     description:
-      "AI-powered problem solver integrating OpenAI, Mistral, Anthropic, and Ollama for open-source inference. Built in 25 days with a team of 5. Deployed on Azure Kubernetes.",
+      "AI-powered problem solver integrating OpenAI, Anthropic, and Ollama for open-source inference. Built in 25 days with a team of 5. Deployed on Azure Kubernetes.",
     tags: ["Next.js", "FastAPI", "Azure Kubernetes", "Prometheus", "Grafana"],
     year: "2024",
   },
@@ -455,12 +457,12 @@ export const spokenLanguages = [
 // =============================================================================
 
 export const metaContent = {
-  title: "Yash Khare | AI Software Engineer",
+  title: "Yash Khare | Applied AI Engineer",
   description:
-    "AI Software Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Paris.",
+    "Applied AI Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Paris.",
   keywords: [
-    "AI Software Engineer", "AI Engineer", "Python", "Django", "FastAPI",
-    "React", "Next.js", "RAG", "LLM", "Machine Learning", "Paris", "Mistral AI",
+    "Applied AI Engineer", "AI Engineer", "Python", "Django", "FastAPI",
+    "React", "Next.js", "RAG", "LLM", "Machine Learning", "Paris",
     "Semantic Search", "Prompt Engineering",
   ],
   ogImage: "/og-image.png",
