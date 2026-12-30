@@ -144,7 +144,7 @@ export function About() {
               </p>
             ))}
 
-            <dl className="profile-stats">{t.hero.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>
+            <div className="original-portrait" role="img" aria-label={t.hero.name} />
             {/* Languages */}
             <div className="mt-8">
               <h3 className="font-mono text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "var(--text-tertiary)" }}>

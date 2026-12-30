@@ -1,19 +1,53 @@
 "use client"
 
-import { Portrait } from "@/components/effects/portrait"
-import { Paris } from "@/components/effects/paris"
+import { useEffect, useRef } from "react"
 import { socialLinks } from "@/config/content"
 import { useTranslation } from "@/lib/i18n"
-import {
-  ArrowDown,
-  ArrowDownRight,
-  ArrowUpRight,
-  Github,
-  Linkedin,
-  Mail,
-} from "lucide-react"
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react"
 
 const icons = { github: Github, linkedin: Linkedin, mail: Mail }
+
+function Studio() {
+  const surface = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = surface.current
+    if (!canvas) return
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)")
+    let controller: AbortController | undefined
+    const update = () => {
+      controller?.abort()
+      canvas.dataset.ready = "false"
+      if (!motion.matches) return
+      controller = new AbortController()
+      const { signal } = controller
+      import("@/components/effects/companion")
+        .then(({ mountCompanion }) => {
+          if (!signal.aborted) return mountCompanion(canvas, signal)
+        })
+        .catch(() => {
+          // The local still remains visible if WebGL or the model is unavailable.
+          if (!signal.aborted) canvas.dataset.ready = "false"
+        })
+    }
+    motion.addEventListener("change", update)
+    update()
+    return () => {
+      motion.removeEventListener("change", update)
+      controller?.abort()
+    }
+  }, [])
+
+  return (
+    <div className="studio" aria-hidden="true">
+      <div className="silk" />
+      <div className="plinth" />
+      <div className="companion">
+        <canvas ref={surface} />
+      </div>
+      <div className="foil" />
+    </div>
+  )
+}
 
 export function Hero() {
   const { hero, nav } = useTranslation()
@@ -21,10 +55,11 @@ export function Hero() {
   return (
     <section id="hero" aria-label={nav.home}>
       <div className="stage">
-        <Paris />
-        <Portrait />
+        <Studio />
         <div className="hero-copy">
-          <p className="hero-greeting">{hero.greeting}</p>
+          <p className="hero-greeting">
+            <span aria-hidden="true">✳</span> {hero.greeting}
+          </p>
           <h1>
             <span>{first}</span> <em>{last}</em>
           </h1>
@@ -39,6 +74,14 @@ export function Hero() {
             </a>
           </div>
         </div>
+        <dl className="hero-stats">
+          {hero.stats.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="hero-social">
           {Object.entries(icons).map(([key, Icon]) => {
             const link = socialLinks.find((item) => item.icon === key)

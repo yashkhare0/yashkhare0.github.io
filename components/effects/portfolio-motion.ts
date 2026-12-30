@@ -1,75 +1,6 @@
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
-function revealPortrait() {
-  const entrance = gsap.timeline({
-    paused: true,
-    defaults: {
-      ease: "power3.out",
-      clearProps: "transform,opacity,clipPath",
-    },
-  })
-  entrance
-    .from(".hero-portrait", { rotation: -12, scale: 0.8, opacity: 0, duration: 1.15 }, 0)
-    .from(
-      ".hero-copy h1 > *",
-      {
-        clipPath: "inset(0 0 100% 0)",
-        yPercent: 32,
-        rotation: 6,
-        duration: 0.95,
-        stagger: 0.13,
-      },
-      0
-    )
-    .from(".hero-copy > p, .hero-actions", { y: 22, opacity: 0, duration: 0.7, stagger: 0.1 }, 0.1)
-
-  // Deep links should land on their chapter without an entrance replay.
-  if (window.scrollY > 0 || window.location.hash) entrance.progress(1)
-  else entrance.play()
-}
-
-function scrollSkyline() {
-  // The stage sticks for the first part of the trip. Keep the sky
-  // behind the advancing rooftops as the next chapter takes over.
-  const scene = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#hero",
-      start: "top top",
-      end: "bottom top",
-      scrub: 0.35,
-    },
-    defaults: { ease: "none", duration: 1 },
-  })
-  scene
-    .to(".hero-sky", { scale: 1.24, transformOrigin: "50% 30%" }, 0)
-    .to(".stars", { yPercent: 24, xPercent: -12 }, 0)
-    .to(".moon-drift", { yPercent: 58, rotation: 18, scale: 0.54, duration: 0.62 }, 0)
-    .to(".tower", { scale: 1.85, xPercent: 40, transformOrigin: "bottom center" }, 0)
-    .to(".roofs", { scale: 2.8, xPercent: -20, transformOrigin: "50% 100%" }, 0)
-    .to(".near-roof", { scaleY: 3, transformOrigin: "bottom" }, 0)
-    .to(".hero-copy", { yPercent: -30, autoAlpha: 0, duration: 0.42 }, 0)
-    .to(".hero-copy h1 span", { xPercent: -55, rotation: -7, duration: 0.4 }, 0)
-    .to(".hero-copy h1 em", { xPercent: 45, rotation: 6, duration: 0.4 }, 0)
-    .to(".hero-scroll, .hero-social", { y: 135, autoAlpha: 0, duration: 0.19 }, 0)
-  gsap.fromTo(
-    "#about",
-    {
-      clipPath: "polygon(0 10%, 100% 0, 100% 100%, 0 100%)",
-    },
-    {
-      clipPath: "polygon(0 0%, 100% 0, 100% 100%, 0 100%)",
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#about",
-        start: "top bottom",
-        end: "top 45%",
-        scrub: true,
-      },
-    }
-  )
-}
-
 function revealChapters(page: HTMLElement) {
   for (const section of page.querySelectorAll(".section-viewport")) {
     const number = section.querySelector(".section-number")
@@ -118,7 +49,7 @@ function revealWork(page: HTMLElement) {
     },
   })
   for (const row of page.querySelectorAll(
-    ".timeline-item, #projects .card-editorial, .project-row, .profile-stats > div, #blog .card-editorial, #testimonials blockquote"
+    ".timeline-item, #projects .card-editorial, .project-row, #blog .card-editorial, #testimonials blockquote"
   )) {
     gsap.from(row.matches(".project-row") ? row.firstElementChild : row, {
       y: 74,
@@ -126,23 +57,27 @@ function revealWork(page: HTMLElement) {
       opacity: 0.24,
       ease: "power2.out",
       scrollTrigger: {
-        trigger: row.parentElement?.matches(".profile-stats") ? row.parentElement : row,
+        trigger: row,
         start: "top bottom",
         end: "top 62%",
         scrub: 0.28,
       },
     })
   }
-  gsap.from(".closing-roofs", {
-    yPercent: 70,
-    scale: 1.5,
+  gsap.from(".original-portrait", {
+    rotation: -12,
+    scale: 0.74,
+    xPercent: -18,
+    clipPath: "inset(0 100% 0 0)",
+    ease: "power2.out",
+    scrollTrigger: { trigger: ".original-portrait", start: "top bottom", end: "center 55%", scrub: 0.4 },
+  })
+  gsap.from(".closing-silk", {
+    rotation: -65,
+    scale: 0.58,
+    yPercent: 45,
     ease: "none",
-    scrollTrigger: {
-      trigger: "#contact",
-      start: "top bottom",
-      end: "bottom bottom",
-      scrub: 0.5,
-    },
+    scrollTrigger: { trigger: "#contact", start: "top bottom", end: "bottom bottom", scrub: 0.6 },
   })
   gsap.from(".project-layers g", {
     y: (i) => 210 - i * 145,
@@ -187,43 +122,13 @@ function trackProjects(page: HTMLElement) {
   return () => rows.forEach((row) => row.classList.remove("in-view"))
 }
 
-function followPointer(page: HTMLElement) {
-  const portrait = page.querySelector(".hero-portrait")
-  const pup = page.querySelector(".pup")
-  if (!portrait || !pup) return
-  const follow = (event: PointerEvent) => {
-    if (window.scrollY > window.innerHeight) return
-    const dx = event.clientX / window.innerWidth - 0.5
-    const dy = event.clientY / window.innerHeight - 0.5
-    gsap.to(portrait, {
-      x: dx * 40,
-      y: dy * 30,
-      rotation: dx * 7,
-      duration: 0.8,
-      overwrite: "auto",
-    })
-    gsap.to(pup, {
-      x: dx * 11,
-      y: dy * 7,
-      duration: 0.5,
-      overwrite: "auto",
-    })
-  }
-  window.addEventListener("pointermove", follow)
-  return () => {
-    window.removeEventListener("pointermove", follow)
-    gsap.killTweensOf([portrait, pup])
-    gsap.set([portrait, pup], { clearProps: "transform" })
-  }
-}
-
 export function animatePortfolio(page: HTMLElement) {
   const media = gsap.matchMedia()
   media.add(
     "(prefers-reduced-motion: no-preference)",
     () => {
-      revealPortrait()
-      scrollSkyline()
+      enterStudio()
+      scrollStudio()
       revealChapters(page)
       revealWork(page)
     },
@@ -232,8 +137,72 @@ export function animatePortfolio(page: HTMLElement) {
   media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
     return trackProjects(page)
   })
-  media.add("(pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
-    return followPointer(page)
-  })
+
   return media
+}
+
+function enterStudio() {
+  if (window.scrollY > 0 || window.location.hash) return
+  gsap
+    .timeline({ defaults: { ease: "power4.out", duration: 1.15 } })
+    .from(".hero-copy h1", { clipPath: "inset(0 0 100% 0)" }, 0)
+    .from(".plinth, .foil, .silk", { opacity: 0 }, 0)
+    .from(
+      ".hero-role, .hero-intro, .hero-actions, .hero-greeting",
+      {
+        y: 22,
+        opacity: 0,
+        stagger: 0.065,
+        clearProps: "transform,opacity",
+      },
+      0.12
+    )
+}
+
+function scrollStudio() {
+  const film = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: "#hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: 0.42,
+      invalidateOnRefresh: true,
+    },
+  })
+  // One playhead drives the articulated model, pigment and type, including in reverse.
+  film
+    .fromTo(".companion canvas", { "--travel": 0 }, { "--travel": 1, duration: 0.83 }, 0)
+    .to(".hero-copy h1 span", { xPercent: -126, rotation: -14, duration: 0.24 }, 0)
+    .to(".hero-copy h1 em", { xPercent: 123, rotation: 14, duration: 0.24 }, 0)
+    .to(".hero-copy, .hero-scroll, .hero-social", { autoAlpha: 0, y: -35, duration: 0.2 }, 0)
+    .to(".silk", { rotation: -114, scale: 1.94, duration: 0.26 }, 0)
+    .to(".foil", { xPercent: -183, scale: 2.45, rotation: 110, duration: 0.32 }, 0)
+    .to(".companion", { scale: 1.52, yPercent: 16, duration: 0.22 }, 0)
+    .to(".plinth", { opacity: 0, duration: 0.15 }, 0)
+    .to(
+      ".companion",
+      {
+        scale: 1.06,
+        x: () => (innerWidth > 760 ? -innerWidth * 0.2 : 0),
+        yPercent: () => (innerWidth > 760 ? 10 : 25),
+        duration: 0.22,
+        ease: "power2.inOut",
+      },
+      0.22
+    )
+    .to(
+      ".silk",
+      { rotation: -221, x: () => (innerWidth > 760 ? -innerWidth * 0.22 : 0), scale: 1, duration: 0.18 },
+      0.26
+    )
+    .fromTo(
+      ".hero-stats > div",
+      { yPercent: 50, opacity: 0 },
+      { yPercent: 0, opacity: 1, stagger: 0.024, duration: 0.085 },
+      0.36
+    )
+    .to(".hero-stats > div", { y: -65, opacity: 0, duration: 0.13 }, 0.61)
+    .to(".companion", { yPercent: 50, scale: 0.58, duration: 0.28 }, 0.64)
+    .to(".silk", { rotation: -370, yPercent: 80, duration: 0.32 }, 0.68)
 }
