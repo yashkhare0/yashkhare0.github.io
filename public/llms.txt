@@ -15,10 +15,10 @@ Currently based in Paris, Yash holds a Master's in Management (Innovation & High
 ## Experience
 
 - [Mistral AI](https://mistral.ai) — Current role in Applied AI, Paris, France. Building and testing prototypes for real customer workflows, including coding agents.
-- [COSMO CONSULT — AI Software Engineer](https://yashkhare0.github.io): Previous role (started in April 2025), Berlin. Developed, shipped, and maintained 8 products end-to-end in 8 months with avg time-to-deployment under 3 weeks. Architected Sonar (company's most important internal AI platform) for live transcript ingestion and custom analysis. Built Translate, COSMO's highest adopted internal platform of 2025, reaching 25% usage without any marketing. Tech: Next.js, Vercel, FastAPI, PostgreSQL, PGVector, Django, Neo4j, Azure, RabbitMQ, Pulumi, PostHog, WorkOS.
-- [GEM AI — Co-Founder & AI Engineer](https://yashkhare0.github.io): Paris, France (Jan 2024 – Jan 2025). Built Echo, an enterprise-grade RAG tool generating EUR 125,000 in licensing revenue in the first month. Scaled to a team of 10 developers and EUR 175,000+ revenue in 6 months. Built Snap-and-Solve (multi-LLM solver) in 25 days. Tech: Python, Django, FastAPI, ReactJS, TypeScript, Azure, Docker, Kubernetes, PostgreSQL, GitHub Actions.
-- [Pernod Ricard — UX Researcher](https://yashkhare0.github.io): Paris, France (Jul – Dec 2023). Automated data reporting with Python and Google Apps Script, reducing manual effort by 40%. Conducted qualitative user research and presented insights via PowerBI.
-- [Passionoid Technologies & Bliip Studios — Co-Founder & Software Engineer](https://yashkhare0.github.io): Pune, India (May 2019 – Sept 2022). Led a team of 5 developers delivering 16+ projects for national and international clients. Tech: ReactJS, Flutter, Django, React Native, PostgreSQL.
+- [COSMO CONSULT — AI Software Engineer](https://yashkhare.space): Previous role (started in April 2025), Berlin. Developed, shipped, and maintained 8 products end-to-end in 8 months with avg time-to-deployment under 3 weeks. Architected Sonar (company's most important internal AI platform) for live transcript ingestion and custom analysis. Built Translate, COSMO's highest adopted internal platform of 2025, reaching 25% usage without any marketing. Tech: Next.js, Vercel, FastAPI, PostgreSQL, PGVector, Django, Neo4j, Azure, RabbitMQ, Pulumi, PostHog, WorkOS.
+- [GEM AI — Co-Founder & AI Engineer](https://yashkhare.space): Paris, France (Jan 2024 – Jan 2025). Built Echo, an enterprise-grade RAG tool generating EUR 125,000 in licensing revenue in the first month. Scaled to a team of 10 developers and EUR 175,000+ revenue in 6 months. Built Snap-and-Solve (multi-LLM solver) in 25 days. Tech: Python, Django, FastAPI, ReactJS, TypeScript, Azure, Docker, Kubernetes, PostgreSQL, GitHub Actions.
+- [Pernod Ricard — UX Researcher](https://yashkhare.space): Paris, France (Jul – Dec 2023). Automated data reporting with Python and Google Apps Script, reducing manual effort by 40%. Conducted qualitative user research and presented insights via PowerBI.
+- [Passionoid Technologies & Bliip Studios — Co-Founder & Software Engineer](https://yashkhare.space): Pune, India (May 2019 – Sept 2022). Led a team of 5 developers delivering 16+ projects for national and international clients. Tech: ReactJS, Flutter, Django, React Native, PostgreSQL.
 
 ## Projects
 
@@ -43,7 +43,7 @@ Currently based in Paris, Yash holds a Master's in Management (Innovation & High
 
 ## Education
 
-- [ESCP Europe Business School](https://yashkhare0.github.io): Masters in Management, Innovation & High Tech, Berlin (Sep 2022 – Feb 2025). GMAT: 730 (96th percentile). Coursework: Advanced Python Programming, Machine Learning and Analysis, Data Driven Marketing.
+- [ESCP Europe Business School](https://yashkhare.space): Masters in Management, Innovation & High Tech, Berlin (Sep 2022 – Feb 2025). GMAT: 730 (96th percentile). Coursework: Advanced Python Programming, Machine Learning and Analysis, Data Driven Marketing.
 
 ## Contact
 
