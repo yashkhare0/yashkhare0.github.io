@@ -9,16 +9,18 @@ export function Experience() {
   const t = useTranslation()
 
   return (
-    <section id="experience" className="section-viewport" aria-label={t.experience.headline}>
+    <section id="experience" className="section-viewport"
+      aria-label={t.experience.headline}
+    >
       <div className="career relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number */}
-        <span aria-hidden="true" className="section-number">
-          03
-        </span>
+        <span aria-hidden="true" className="section-number">03</span>
 
         {/* Heading */}
         <div className="career-heading mb-14">
-          <h2 className="text-section-heading font-display">{t.experience.headline}</h2>
+          <h2 className="text-section-heading font-display">
+            {t.experience.headline}
+          </h2>
           <p className="font-body text-lg mt-2" style={{ color: "var(--text-secondary)" }}>
             {t.experience.subheadline}
           </p>
@@ -34,10 +36,7 @@ export function Experience() {
             aria-hidden="true"
           >
             <line
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="100%"
+              x1="0" y1="0" x2="0" y2="100%"
               stroke="var(--accent-gold)"
               strokeWidth="1"
               strokeOpacity="0.9"
@@ -48,13 +47,14 @@ export function Experience() {
             {t.experience.items.map((item, i) => {
               const exp = experiences[i]
               return (
-                <div key={exp.id} className="timeline-item relative pl-8 sm:pl-20">
+                <div
+                  key={exp.id}
+                  className="timeline-item relative pl-8 sm:pl-20"
+                >
                   {/* Timeline dot */}
                   <div className="absolute left-0 sm:left-8 top-2 -translate-x-1/2">
                     <div
-                      className={`w-3 h-3 rounded-full border-2 ${
-                        exp.current ? "animate-pulse-gold" : ""
-                      }`}
+                      className={`w-3 h-3 rounded-full border-2 ${exp.current ? "animate-pulse-gold" : ""}`}
                       style={{
                         background: exp.current ? "var(--accent-gold)" : "var(--bg-primary)",
                         borderColor: "var(--accent-gold)",
@@ -64,7 +64,9 @@ export function Experience() {
                   </div>
 
                   {/* Content card */}
-                  <div className="career-entry">
+                  <div
+                    className="career-entry"
+                  >
                     <div className="relative z-10">
                       {/* Header */}
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 gap-2">
@@ -72,27 +74,16 @@ export function Experience() {
                           <h3 className="font-display text-lg font-bold">
                             {item.company || item.role}
                           </h3>
-                          {item.company && (
-                            <p
-                              className="font-body text-sm font-medium"
-                              style={{ color: "var(--accent-gold)" }}
-                            >
-                              {item.role}
-                            </p>
-                          )}
+                          {item.company && (<p className="font-body text-sm font-medium" style={{ color: "var(--accent-gold)" }}>
+                            {item.role}
+                          </p>)}
                         </div>
                         <div className="flex flex-col items-start sm:items-end gap-1 flex-shrink-0">
-                          <div
-                            className="flex items-center gap-1.5 text-xs"
-                            style={{ color: "var(--text-tertiary)" }}
-                          >
+                          <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-tertiary)" }}>
                             <Calendar size={11} />
                             <span className="font-mono">{item.period}</span>
                           </div>
-                          <div
-                            className="flex items-center gap-1.5 text-xs"
-                            style={{ color: "var(--text-tertiary)" }}
-                          >
+                          <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-tertiary)" }}>
                             <MapPin size={11} />
                             <span className="font-mono">{item.location}</span>
                           </div>

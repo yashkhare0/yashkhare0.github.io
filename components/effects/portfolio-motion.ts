@@ -90,43 +90,7 @@ function illustrate(page: HTMLElement) {
       scrollTrigger: { ...trigger, end: night ? "bottom bottom" : "bottom top" },
     })
   }
-  for (const art of page.querySelectorAll(".chapter-art")) {
-    const section = art.closest("section") ?? art
-    const direction = section.id === "education" ? 1 : -1
-    const path = art.querySelector<SVGPathElement>(".air-route")
-    if (!path) continue
-    const image = art.querySelector("img")
-    gsap.set(art.querySelector(".route-plane"), { visibility: "visible", svgOrigin: "0 0" })
-    gsap
-      .timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: section,
-          start: () => (window.innerWidth < 1024 ? "top bottom" : "top 85%"),
-          end: () =>
-            window.innerWidth < 1024
-              ? "+=" + (art.clientWidth + window.innerHeight + 180)
-              : "bottom 20%",
-          invalidateOnRefresh: true,
-          scrub: 0.4,
-        },
-      })
-      .to(art.querySelector(".route-plane"), { motionPath: { path, autoRotate: true }, duration: 1 }, 0)
-      .fromTo(
-        image,
-        { rotation: direction * 26, yPercent: 22, scale: 0.7, rotationY: direction * 45 },
-        {
-          rotation: -6 * direction,
-          yPercent: 3,
-          rotationY: 0,
-          scale: 1,
-          duration: 0.32,
-          ease: "power2.out",
-        },
-        0
-      )
-      .to(image, { yPercent: -9, rotation: 10 * direction, duration: 0.68 }, 0.32)
-  }
+  page.querySelectorAll(".chapter-art").forEach(flyAround)
   gsap.from(".letters", {
     rotation: -9,
     yPercent: 20,
@@ -139,6 +103,48 @@ function illustrate(page: HTMLElement) {
       scrub: 0.38,
     },
   })
+}
+
+function flyAround(art: Element) {
+  const section = art.closest("section") ?? art
+  const direction = section.id === "education" ? 1 : -1
+  const path = art.querySelector<SVGPathElement>(".air-route")
+  if (!path) return
+  const image = art.querySelector("img")
+  gsap.set(art.querySelector(".route-plane"), { visibility: "visible", svgOrigin: "0 0" })
+  gsap
+    .timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: section,
+        start: () => (window.innerWidth < 1024 ? "top bottom" : "top 85%"),
+        end: () =>
+          window.innerWidth < 1024
+            ? "+=" + String(art.clientWidth + window.innerHeight + 180)
+            : "bottom 20%",
+        invalidateOnRefresh: true,
+        scrub: 0.4,
+      },
+    })
+    .to(
+      art.querySelector(".route-plane"),
+      { motionPath: { path, autoRotate: true }, duration: 1 },
+      0
+    )
+    .fromTo(
+      image,
+      { rotation: direction * 26, yPercent: 22, scale: 0.7, rotationY: direction * 45 },
+      {
+        rotation: -6 * direction,
+        yPercent: 3,
+        rotationY: 0,
+        scale: 1,
+        duration: 0.32,
+        ease: "power2.out",
+      },
+      0
+    )
+    .to(image, { yPercent: -9, rotation: 10 * direction, duration: 0.68 }, 0.32)
 }
 
 function trackProjects(page: HTMLElement) {

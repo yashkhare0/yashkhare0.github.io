@@ -6,7 +6,7 @@ import { useTranslation } from "@/lib/i18n"
 export function Testimonials() {
   const { testimonials } = useTranslation()
   const [active, setActive] = useState(0)
-  const letter = testimonials.items[active]
+  const letter = testimonials.items.at(active)
   if (!letter) return null
   return (
     <section id="testimonials" className="section-viewport" aria-label={testimonials.headline}>
