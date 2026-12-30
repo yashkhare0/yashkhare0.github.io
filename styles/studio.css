@@ -46,7 +46,7 @@
 }
 .project-row {
   border-top: 1px solid var(--border-strong);
-  padding: 22px 0 32px;
+  padding: 0;
 }
 .project-row h3 {
   font: 400 clamp(38px, 4vw, 72px) / 1.06 var(--font-serif);
@@ -60,24 +60,6 @@
 .project-row p {
   font-size: 16px;
   max-width: 62ch;
-}
-#projects .project-icon-link {
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-}
-#projects .project-icon-link:hover {
-  background: var(--accent-gold-muted);
-}
-#testimonials .card-editorial {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--border-strong);
-  border-radius: 0;
-  padding-inline: 0;
-}
-#testimonials blockquote {
-  font-size: clamp(26px, 2.8vw, 46px);
-  line-height: 1.27;
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .project-index {
@@ -111,7 +93,7 @@
   }
   .career-heading {
     position: sticky;
-    top: 26vh;
+    top: max(112px, 16svh);
     align-self: start;
   }
   .career .section-number {
@@ -446,24 +428,6 @@ body:has(.portfolio) .chat-launch svg {
   width: 74%;
   height: auto;
   filter: drop-shadow(0 26px 15px #78450419);
-}
-.original-portrait {
-  margin: 32px 0;
-  width: min(340px, 90%);
-  aspect-ratio: 1.18;
-  background: center 33% / cover url(/yash.jpg);
-  rotate: -4deg;
-  border: 10px solid white;
-  box-shadow: 0 8px 26px #25180724;
-}
-.original-portrait::before {
-  content: "";
-  display: block;
-  width: 27%;
-  height: 30px;
-  margin: -21px auto 0;
-  rotate: 2deg;
-  background: #e3a238a6;
 }
 .companion {
   width: clamp(132px, 22svh, 250px);

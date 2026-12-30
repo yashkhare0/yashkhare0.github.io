@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowUpRight, Code2 } from "lucide-react"
+import { ArrowUpRight, Code2, Plus } from "lucide-react"
 import { projects } from "@/config/content"
 import { useTranslation } from "@/lib/i18n"
 
@@ -100,61 +100,34 @@ function ProjectIndex({ otherProjects }: { otherProjects: typeof projects }) {
       <div className="index-list">
         {otherProjects.map((project, index) => (
           <article className="project-row" key={project.id}>
-            <div className="relative z-20">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs" style={{ color: "var(--text-tertiary)" }}>
-                  {String(index + 1).padStart(2, "0")} &nbsp; / &nbsp; {project.year}
-                </span>
-                <div className="flex items-center gap-2">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} — ${t.projects.source}`}
-                      className="project-icon-link transition-colors cursor-pointer"
-                      style={{ color: "var(--text-tertiary)" }}
-                    >
-                      <Code2 size={15} />
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} — ${t.projects.live}`}
-                      className="project-icon-link transition-colors cursor-pointer"
-                      style={{ color: "var(--text-tertiary)" }}
-                    >
-                      <ArrowUpRight size={15} />
-                    </a>
-                  )}
+            <div>
+              <details open={index === 0}>
+                <summary>
+                  <span className="chapter-label">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{project.title}</h3>
+                  <Plus aria-hidden="true" />
+                </summary>
+                <div className="archive-info">
+                  <p>{project.description}</p>
+                  <div className="spread-tags">
+                    {project.year} &nbsp; / &nbsp; {project.tags.join(" · ")}
+                  </div>
+                  <div className="spread-links">
+                    {project.githubUrl && (
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                        {t.projects.source}
+                        <Code2 size={17} />
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                        {t.projects.live}
+                        <ArrowUpRight size={17} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-
-              <h3 className="font-display text-lg font-bold mb-2">{project.title}</h3>
-              <p
-                className="font-body text-sm leading-relaxed mb-4"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-1.5">
-                {project.tags.slice(0, 4).map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[10px] px-2 py-0.5 rounded"
-                    style={{
-                      background: "var(--bg-surface)",
-                      color: "var(--text-tertiary)",
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              </details>
             </div>
           </article>
         ))}
