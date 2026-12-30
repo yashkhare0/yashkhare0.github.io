@@ -5,16 +5,23 @@ export interface Translations {
   }
   chat: {
     title: string
+    hello: string
     intro: string
     disclosure: string
     placeholder: string
     send: string
     close: string
+    reset: string
     thinking: string
     offline: string
     unknown: string
     email: string
     prompts: string[]
+    identity: string
+    now: string
+    pick: string
+    tech: string
+    contact: string
   }
   nav: {
     home: string
