@@ -2,7 +2,7 @@ import type { Translations } from "."
 
 const fr: Translations = {
   meta: {
-    title: "Yash Khare | Ingénieur logiciel IA",
+    title: "Yash Khare | Applied AI Engineer",
     description:
       "Ingénieur logiciel IA livrant des produits IA prêts pour la production. Spécialisé en Python, FastAPI, Django, RAG et intégration LLM. Basé à Paris.",
   },
@@ -17,7 +17,7 @@ const fr: Translations = {
     offline: "IA indisponible · Extrait du portfolio",
     unknown: "Je n’ai pas trouvé cette information. Vous pouvez écrire à Yash ci-dessous.",
     email: "Écrire à Yash",
-    prompts: ["Que fait Yash chez Mistral ?","Quels projets a-t-il réalisés ?","Quelles technologies utilise-t-il ?"],
+    prompts: ["Sur quoi travaille Yash en ce moment ?","Quels projets a-t-il réalisés ?","Quelles technologies utilise-t-il ?"],
   },
   nav: {
     home: "Accueil",
@@ -35,7 +35,7 @@ const fr: Translations = {
   hero: {
     greeting: "Bonjour, je suis",
     name: "Yash Khare",
-    tagline: "Ingénieur logiciel IA senior",
+    tagline: "Applied AI Engineer",
     description:
       "Je livre rapidement sans compromettre la qualité. Transformer les capacités LLM/ML en fonctionnalités produit fiables, construire des plateformes qui permettent aux équipes de livrer de manière répétée. Basé à Paris.",
     ctaPrimary: "Voir mon travail",
@@ -129,13 +129,12 @@ const fr: Translations = {
     subheadline: "Où j'ai construit et livré",
     items: [
       {
-        company: "Mistral AI",
-        role: "IA appliquée",
+        company: "",
+        role: "Applied AI Engineer",
         location: "Paris, France",
         period: "Aujourd’hui",
         highlights: [
-          "Transformer les besoins des clients en prototypes qu’ils peuvent tester en quelques semaines.",
-          "Déterminer quand utiliser des agents de code et des processus en plusieurs étapes, et quand un outil plus simple suffit.",
+          "Je crée et teste des prototypes pour voir où les agents de code peuvent aider les développeurs au quotidien.",
         ],
       },
       {
@@ -157,7 +156,7 @@ const fr: Translations = {
         period: "Jan 2024 - Jan 2025",
         highlights: [
           "Développé Echo, un outil RAG scalable de niveau entreprise utilisant Python, Django et ReactJS, générant EUR 125 000 de revenus de licences dès le premier mois",
-          "Monté en charge à une équipe de 5 pour construire Snap-and-Solve en 25 jours avec Next.js, FastAPI, intégrant OpenAI, Mistral, Anthropic et Ollama",
+          "Monté en charge à une équipe de 5 pour construire Snap-and-Solve en 25 jours avec Next.js, FastAPI, intégrant OpenAI, Anthropic et Ollama",
           "Développé un moteur de cartographie de syllabus adaptatif utilisant Keras pour l'OCR, Neo4j pour les graphes et PGVector pour le stockage vectoriel",
           "Implémenté des pipelines CI/CD avec GitHub Actions, réduisant les temps de déploiement de 40%. Croissance à >EUR 175 000 de revenus et 10 développeurs en 6 mois",
         ],
@@ -260,7 +259,7 @@ const fr: Translations = {
       {
         title: "Snap-and-Solve",
         description:
-          "Solveur de problèmes alimenté par l'IA intégrant OpenAI, Mistral, Anthropic et Ollama pour l'inférence open-source. Construit en 25 jours avec une équipe de 5. Déployé sur Azure Kubernetes.",
+          "Solveur de problèmes alimenté par l'IA intégrant OpenAI, Anthropic et Ollama pour l'inférence open-source. Construit en 25 jours avec une équipe de 5. Déployé sur Azure Kubernetes.",
       },
       {
         title: "Cartographe de syllabus adaptatif",

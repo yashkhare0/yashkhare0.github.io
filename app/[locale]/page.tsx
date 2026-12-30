@@ -46,11 +46,11 @@ export default function Home() {
       <SectionNav />
       <main ref={main} className="portfolio">
         <Hero />
+        <Projects />
         <About />
         <Experience />
         <Education />
         <Skills />
-        <Projects />
         <BlogPreview />
         <Testimonials />
         <Contact />

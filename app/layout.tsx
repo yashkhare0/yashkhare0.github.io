@@ -34,11 +34,11 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: "Yash Khare | AI Software Engineer",
+  title: "Yash Khare | Applied AI Engineer",
   description:
-    "AI Software Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Applied AI at Mistral in Paris.",
+    "Applied AI Engineer shipping production-ready AI products. Specialized in Python, FastAPI, Django, RAG, and LLM integration. Based in Paris.",
   keywords: [
-    "AI Software Engineer",
+    "Applied AI Engineer",
     "AI Engineer",
     "Python",
     "Django",
@@ -61,16 +61,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://yashkhare.space",
-    title: "Yash Khare | AI Software Engineer",
+    title: "Yash Khare | Applied AI Engineer",
     description:
-      "AI Software Engineer shipping production-ready AI products. Applied AI at Mistral in Paris.",
+      "Applied AI Engineer shipping production-ready AI products. Based in Paris.",
     siteName: "Yash Khare",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yash Khare | AI Software Engineer",
+    title: "Yash Khare | Applied AI Engineer",
     description:
-      "AI Software Engineer shipping production-ready AI products. Applied AI at Mistral in Paris.",
+      "Applied AI Engineer shipping production-ready AI products. Based in Paris.",
   },
 }
 

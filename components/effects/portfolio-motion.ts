@@ -1,3 +1,4 @@
+import { enterStudio, scrollStudio } from "./hero-motion"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -49,7 +50,7 @@ function revealWork(page: HTMLElement) {
     },
   })
   for (const row of page.querySelectorAll(
-    ".timeline-item, #projects .card-editorial, .project-row, #blog .card-editorial, #testimonials blockquote"
+    ".timeline-item, .project-row, #blog .card-editorial, #testimonials blockquote"
   )) {
     gsap.from(row.matches(".project-row") ? row.firstElementChild : row, {
       y: 74,
@@ -64,31 +65,29 @@ function revealWork(page: HTMLElement) {
       },
     })
   }
+  gsap.from("#education .grid > *", {
+    y: 75,
+    rotation: (i) => (i % 2 ? 3 : -3),
+    stagger: 0.13,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: "#education .grid",
+      start: "top bottom",
+      end: "top 53%",
+      scrub: 0.35,
+    },
+  })
   gsap.from(".original-portrait", {
     rotation: -12,
     scale: 0.74,
     xPercent: -18,
     clipPath: "inset(0 100% 0 0)",
     ease: "power2.out",
-    scrollTrigger: { trigger: ".original-portrait", start: "top bottom", end: "center 55%", scrub: 0.4 },
-  })
-  gsap.from(".closing-silk", {
-    rotation: -65,
-    scale: 0.58,
-    yPercent: 45,
-    ease: "none",
-    scrollTrigger: { trigger: "#contact", start: "top bottom", end: "bottom bottom", scrub: 0.6 },
-  })
-  gsap.from(".project-layers g", {
-    y: (i) => 210 - i * 145,
-    opacity: 0,
-    stagger: 0.18,
-    ease: "power2.out",
     scrollTrigger: {
-      trigger: ".project-layers",
+      trigger: ".original-portrait",
       start: "top bottom",
-      end: "center center",
-      scrub: 0.45,
+      end: "center 55%",
+      scrub: 0.4,
     },
   })
 }
@@ -128,9 +127,44 @@ export function animatePortfolio(page: HTMLElement) {
     "(prefers-reduced-motion: no-preference)",
     () => {
       enterStudio()
-      scrollStudio()
+      showcase(page)
       revealChapters(page)
       revealWork(page)
+    },
+    page
+  )
+  media.add(
+    "(pointer: fine) and (prefers-reduced-motion: no-preference)",
+    () => {
+      const controller = new AbortController()
+      const { signal } = controller
+      for (const shot of page.querySelectorAll<HTMLElement>(".object-shot")) {
+        const turn = gsap.quickTo(shot, "rotationY", { duration: 0.65, ease: "power3.out" })
+        const lift = gsap.quickTo(shot, "rotationX", { duration: 0.65, ease: "power3.out" })
+        const arc = gsap.quickTo(shot.querySelector("svg"), "rotation", { duration: 0.9 })
+        shot.addEventListener(
+          "pointermove",
+          (event) => {
+            const rect = shot.getBoundingClientRect()
+            const x = (event.clientX - rect.left) / rect.width - 0.5
+            const y = (event.clientY - rect.top) / rect.height - 0.5
+            turn(x * 26)
+            lift(-y * 22)
+            arc(-x * 28)
+          },
+          { signal }
+        )
+        shot.addEventListener(
+          "pointerleave",
+          () => {
+            turn(0)
+            lift(0)
+            arc(0)
+          },
+          { signal }
+        )
+      }
+      return () => controller.abort()
     },
     page
   )
@@ -138,71 +172,71 @@ export function animatePortfolio(page: HTMLElement) {
     return trackProjects(page)
   })
 
+  media.add("(min-height: 640px) and (prefers-reduced-motion: no-preference)", scrollStudio, page)
   return media
 }
 
-function enterStudio() {
-  if (window.scrollY > 0 || window.location.hash) return
-  gsap
-    .timeline({ defaults: { ease: "power4.out", duration: 1.15 } })
-    .from(".hero-copy h1", { clipPath: "inset(0 0 100% 0)" }, 0)
-    .from(".plinth, .foil, .silk", { opacity: 0 }, 0)
-    .from(
-      ".hero-role, .hero-intro, .hero-actions, .hero-greeting",
-      {
-        y: 22,
-        opacity: 0,
-        stagger: 0.065,
-        clearProps: "transform,opacity",
+function showcase(page: HTMLElement) {
+  for (const spread of page.querySelectorAll(".spread")) {
+    const photo = spread.querySelector(".object-shot img")
+    const caption = spread.querySelector(".spread-copy")
+    const paths = spread.querySelectorAll(".object-shot path")
+    const direction = spread.matches(":nth-of-type(even)") ? -1 : 1
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: spread,
+          start: "top 95%",
+          end: "center 48%",
+          scrub: 0.35,
+        },
+      })
+      .from(
+        photo,
+        {
+          yPercent: 32,
+          rotation: direction * 19,
+          rotationY: direction * 47,
+          scale: 0.7,
+          duration: 1,
+          ease: "power2.out",
+        },
+        0
+      )
+      .from(
+        caption,
+        { y: 65, clipPath: "inset(0 0 100% 0)", duration: 0.85, ease: "power2.out" },
+        0
+      )
+      .fromTo(
+        paths,
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        { strokeDashoffset: 0, stagger: 0.32, duration: 0.66 },
+        0.02
+      )
+    gsap.to(spread.querySelector(".object-shot"), {
+      yPercent: -14,
+      ease: "none",
+      scrollTrigger: {
+        trigger: spread,
+        start: "center 48%",
+        end: "bottom top",
+        scrub: true,
       },
-      0.12
-    )
-}
-
-function scrollStudio() {
-  const film = gsap.timeline({
-    defaults: { ease: "none" },
-    scrollTrigger: {
-      trigger: "#hero",
-      start: "top top",
-      end: "bottom top",
-      scrub: 0.42,
-      invalidateOnRefresh: true,
-    },
-  })
-  // One playhead drives the articulated model, pigment and type, including in reverse.
-  film
-    .fromTo(".companion canvas", { "--travel": 0 }, { "--travel": 1, duration: 0.83 }, 0)
-    .to(".hero-copy h1 span", { xPercent: -126, rotation: -14, duration: 0.24 }, 0)
-    .to(".hero-copy h1 em", { xPercent: 123, rotation: 14, duration: 0.24 }, 0)
-    .to(".hero-copy, .hero-scroll, .hero-social", { autoAlpha: 0, y: -35, duration: 0.2 }, 0)
-    .to(".silk", { rotation: -114, scale: 1.94, duration: 0.26 }, 0)
-    .to(".foil", { xPercent: -183, scale: 2.45, rotation: 110, duration: 0.32 }, 0)
-    .to(".companion", { scale: 1.52, yPercent: 16, duration: 0.22 }, 0)
-    .to(".plinth", { opacity: 0, duration: 0.15 }, 0)
-    .to(
-      ".companion",
-      {
-        scale: 1.06,
-        x: () => (innerWidth > 760 ? -innerWidth * 0.2 : 0),
-        yPercent: () => (innerWidth > 760 ? 10 : 25),
-        duration: 0.22,
-        ease: "power2.inOut",
+    })
+  }
+  gsap.fromTo(
+    ".companion canvas",
+    { "--travel": 0 },
+    {
+      "--travel": 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#contact",
+        start: "top bottom",
+        end: "bottom bottom",
+        scrub: 0.4,
       },
-      0.22
-    )
-    .to(
-      ".silk",
-      { rotation: -221, x: () => (innerWidth > 760 ? -innerWidth * 0.22 : 0), scale: 1, duration: 0.18 },
-      0.26
-    )
-    .fromTo(
-      ".hero-stats > div",
-      { yPercent: 50, opacity: 0 },
-      { yPercent: 0, opacity: 1, stagger: 0.024, duration: 0.085 },
-      0.36
-    )
-    .to(".hero-stats > div", { y: -65, opacity: 0, duration: 0.13 }, 0.61)
-    .to(".companion", { yPercent: 50, scale: 0.58, duration: 0.28 }, 0.64)
-    .to(".silk", { rotation: -370, yPercent: 80, duration: 0.32 }, 0.68)
+    }
+  )
 }

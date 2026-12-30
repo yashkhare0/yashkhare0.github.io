@@ -13,7 +13,7 @@ export function Experience() {
     >
       <div className="career relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
         {/* Section number */}
-        <span aria-hidden="true" className="section-number">02</span>
+        <span aria-hidden="true" className="section-number">03</span>
 
         {/* Heading */}
         <div className="career-heading mb-14">
@@ -70,11 +70,11 @@ export function Experience() {
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 gap-2">
                         <div>
                           <h3 className="font-display text-lg font-bold">
-                            {item.company}
+                            {item.company || item.role}
                           </h3>
-                          <p className="font-body text-sm font-medium" style={{ color: "var(--accent-gold)" }}>
+                          {item.company && (<p className="font-body text-sm font-medium" style={{ color: "var(--accent-gold)" }}>
                             {item.role}
-                          </p>
+                          </p>)}
                         </div>
                         <div className="flex flex-col items-start sm:items-end gap-1 flex-shrink-0">
                           <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-tertiary)" }}>

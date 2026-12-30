@@ -13,11 +13,11 @@ export function SectionNav() {
   const header = useRef<HTMLElement>(null)
   const links = {
     hero: nav.home,
+    projects: nav.projects,
     about: nav.about,
     experience: nav.work,
     education: nav.education,
     skills: nav.skills,
-    projects: nav.projects,
     blog: nav.blog,
     testimonials: nav.praise,
     contact: nav.contact,
@@ -104,9 +104,6 @@ export function SectionNav() {
       >
         YK<span>.</span>
       </a>
-      <span aria-hidden="true" className="chapter-count">
-        0{Object.keys(links).indexOf(active) + 1} <span>/ 09</span>
-      </span>
       <button
         type="button"
         className="nav-toggle"

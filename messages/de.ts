@@ -2,7 +2,7 @@ import type { Translations } from "."
 
 const de: Translations = {
   meta: {
-    title: "Yash Khare | KI-Softwareingenieur",
+    title: "Yash Khare | Applied AI Engineer",
     description:
       "KI-Softwareingenieur, der produktionsreife KI-Produkte liefert. Spezialisiert auf Python, FastAPI, Django, RAG und LLM-Integration. Ansässig in Paris.",
   },
@@ -17,7 +17,7 @@ const de: Translations = {
     offline: "KI nicht verfügbar · Aus dem Portfolio",
     unknown: "Dazu steht nichts im Portfolio. Schreib Yash gerne eine E-Mail.",
     email: "Yash direkt schreiben",
-    prompts: ["Was macht Yash bei Mistral?","Welche Projekte hat er entwickelt?","Welchen Tech-Stack nutzt er?"],
+    prompts: ["Woran arbeitet Yash gerade?","Welche Projekte hat er entwickelt?","Welchen Tech-Stack nutzt er?"],
   },
   nav: {
     home: "Start",
@@ -35,7 +35,7 @@ const de: Translations = {
   hero: {
     greeting: "Hallo, ich bin",
     name: "Yash Khare",
-    tagline: "Senior KI-Softwareingenieur",
+    tagline: "Applied AI Engineer",
     description:
       "Ich liefere schnell, ohne bei der Qualität Kompromisse einzugehen. LLM/ML-Fähigkeiten in zuverlässige Produktfeatures umwandeln, Plattformen bauen, die Teams wiederholbar liefern lassen. Ansässig in Paris.",
     ctaPrimary: "Meine Arbeit ansehen",
@@ -129,13 +129,12 @@ const de: Translations = {
     subheadline: "Wo ich gebaut und geliefert habe",
     items: [
       {
-        company: "Mistral AI",
-        role: "Angewandte KI",
+        company: "",
+        role: "Applied AI Engineer",
         location: "Paris, France",
         period: "Heute",
         highlights: [
-          "Aus konkreten Kundenproblemen entwickle ich in wenigen Wochen testbare Prototypen.",
-          "Ich untersuche, wann Coding-Agenten und mehrstufige Abläufe helfen und wann ein einfacheres Werkzeug ausreicht.",
+          "Ich baue und teste Prototypen, um herauszufinden, wo Coding-Agenten im Entwicklungsalltag helfen.",
         ],
       },
       {
@@ -157,7 +156,7 @@ const de: Translations = {
         period: "Jan 2024 - Jan 2025",
         highlights: [
           "Echo entwickelt, ein unternehmenstaugliches, skalierbares RAG-Tool mit Python, Django und ReactJS, das im ersten Monat EUR 125.000 Lizenzumsatz generierte",
-          "Auf ein Team von 5 skaliert, um Snap-and-Solve in 25 Tagen mit Next.js, FastAPI und Integration von OpenAI, Mistral, Anthropic und Ollama zu bauen",
+          "Auf ein Team von 5 skaliert, um Snap-and-Solve in 25 Tagen mit Next.js, FastAPI und Integration von OpenAI, Anthropic und Ollama zu bauen",
           "Eine adaptive Lehrplan-Mapping-Engine mit Keras für OCR, Neo4j für Graphen und PGVector für Vektorspeicher entwickelt",
           "CI/CD-Pipelines mit GitHub Actions implementiert, Deployment-Zeiten um 40% reduziert. Auf >EUR 175.000 Umsatz und 10 Entwickler in 6 Monaten skaliert",
         ],
@@ -260,7 +259,7 @@ const de: Translations = {
       {
         title: "Snap-and-Solve",
         description:
-          "KI-gestützter Problemlöser mit Integration von OpenAI, Mistral, Anthropic und Ollama für Open-Source-Inferenz. In 25 Tagen mit einem 5-köpfigen Team gebaut. Auf Azure Kubernetes deployed.",
+          "KI-gestützter Problemlöser mit Integration von OpenAI, Anthropic und Ollama für Open-Source-Inferenz. In 25 Tagen mit einem 5-köpfigen Team gebaut. Auf Azure Kubernetes deployed.",
       },
       {
         title: "Adaptiver Lehrplan-Mapper",
