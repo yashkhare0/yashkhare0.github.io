@@ -18,6 +18,7 @@ export interface Translations {
     email: string
     prompts: string[]
     identity: string
+    pronouns: string
     now: string
     pick: string
     tech: string
